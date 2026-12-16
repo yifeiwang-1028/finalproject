@@ -1,4 +1,4 @@
-# BST260 Final Project
+# finalproject
 
 For my project, I used NHANES data to see how BMI relates to blood pressure. I also compared homicide death rates across U.S. regions over time using CDC data.
 
