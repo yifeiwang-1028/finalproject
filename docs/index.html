@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>project code and narrative • bst260project</title>
+<title>project code and narrative • finalproject</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
@@ -20,7 +20,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="index.html">bst260project</a>
+    <a class="navbar-brand me-2" href="index.html">finalproject</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2</small>
 
@@ -35,8 +35,9 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
-    <li><a class="dropdown-item" href="articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
+<li><a class="dropdown-item" href="articles/cdcmurd.html">How Homicide Death Rates Changed Across U.S. Regions, 2014–2024</a></li>
+    <li><a class="dropdown-item" href="articles/NHANES.html">BMI and Systolic Blood Pressure in NHANES</a></li>
+    <li><a class="dropdown-item" href="articles/proposal.html">Proposal</a></li>
   </ul>
 </li>
       </ul>
@@ -44,6 +45,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/yifeiwang-1028/finalproject/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -52,18 +54,27 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="bst260project-template">bst260project-template<a class="anchor" aria-label="anchor" href="#bst260project-template"></a>
+<div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p>Instructions and template for projects for 2026 HSPH BST260</p>
-<p>Your project will be a working GitHub pages site that presents your interpretation of features of public health datasets.</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/instructions.html" class="external-link">instructions</a> to set up the infrastructure for your project and to learn about available datasets</p>
-<p>Please see <a href="https://vjcitn.github.io/bst260project-template/articles/stubs.html" class="external-link">project suggestion text</a> for some suggestions of how you might proceed with project work on selected datasets. More content will be added to this page in the near future.</p>
+<p>For my project, I used NHANES data to see how BMI relates to blood pressure. I also compared homicide death rates across U.S. regions over time using CDC data.</p>
+<div class="section level2">
+<h2 id="part-1-bmi-and-systolic-blood-pressure">Part 1: BMI and Systolic Blood Pressure<a class="anchor" aria-label="anchor" href="#part-1-bmi-and-systolic-blood-pressure"></a>
+</h2>
+<p>I wanted to know whether adults aged 40 and older with higher BMI also tended to have higher systolic blood pressure. I used the 2009–2012 NHANES data, kept one record per person, and ran the analysis on 2737 participants with complete data.</p>
+<p>After accounting for age and other factors, a 5 kg/m² higher BMI was associated with 0.60 mm Hg higher systolic blood pressure (95% CI, 0.09 to 1.11 mm Hg). The estimated association was positive among women and close to zero among men.</p>
+</div>
+<div class="section level2">
+<h2 id="part-2-homicide-death-rates-across-us-regions">Part 2: Homicide Death Rates Across U.S. Regions<a class="anchor" aria-label="anchor" href="#part-2-homicide-death-rates-across-us-regions"></a>
+</h2>
+<p>I compared age-adjusted homicide death rates across the four U.S. Census regions from 2014 to 2024. I used CDC state-level data to see which regions had the highest rates and whether the gaps between regions changed over time.</p>
+<p>The South had the highest average state rate. Its estimated rate was 2.34 times the Northeast’s in 2014 and 3.02 times the Northeast’s in 2024. The South’s average state rate fell after 2021, and it remained the highest of the four regions in 2024.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
-<li><a href="NA/NA/NA/">Browse source code</a></li>
-<li><a href="https://github.com/youreponame/issues" class="external-link">Report a bug</a></li>
+<li><a href="https://github.com/yifeiwang-1028/finalproject/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/yifeiwang-1028/finalproject/issues" class="external-link">Report a bug</a></li>
 </ul>
 </div>
 
@@ -78,14 +89,14 @@
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>
 <ul class="list-unstyled">
-<li><a href="authors.html#citation">Citing bst260project</a></li>
+<li><a href="authors.html#citation">Citing finalproject</a></li>
 </ul>
 </div>
 
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>yourfirstname lastname <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0002-1825-0097" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Yifei Wang <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0002-1825-0097" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
 </ul>
 </div>
 
@@ -96,7 +107,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by yourfirstname lastname.</p>
+  <p>Developed by Yifei Wang.</p>
 </div>
 
 <div class="pkgdown-footer-right">

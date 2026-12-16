@@ -2,7 +2,8 @@
 
 ### All vignettes
 
-- [Instructions for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/instructions.md):
-- [Stubs for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/stubs.md):
+- [How Homicide Death Rates Changed Across U.S. Regions,
+  2014–2024](https://yifeiwang-1028.github.io/finalproject/articles/cdcmurd.md):
+- [BMI and Systolic Blood Pressure in
+  NHANES](https://yifeiwang-1028.github.io/finalproject/articles/NHANES.md):
+- [Proposal](https://yifeiwang-1028.github.io/finalproject/articles/proposal.md):

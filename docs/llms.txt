@@ -1,40 +1,53 @@
-# bst260project-template
+# finalproject
 
-Instructions and template for projects for 2026 HSPH BST260
+For my project, I used NHANES data to see how BMI relates to blood
+pressure. I also compared homicide death rates across U.S. regions over
+time using CDC data.
 
-Your project will be a working GitHub pages site that presents your
-interpretation of features of public health datasets.
+## Part 1: BMI and Systolic Blood Pressure
 
-Please see
-[instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html)
-to set up the infrastructure for your project and to learn about
-available datasets
+I wanted to know whether adults aged 40 and older with higher BMI also
+tended to have higher systolic blood pressure. I used the 2009–2012
+NHANES data, kept one record per person, and ran the analysis on 2737
+participants with complete data.
 
-Please see [project suggestion
-text](https://vjcitn.github.io/bst260project-template/articles/stubs.html)
-for some suggestions of how you might proceed with project work on
-selected datasets. More content will be added to this page in the near
-future.
+After accounting for age and other factors, a 5 kg/m² higher BMI was
+associated with 0.60 mm Hg higher systolic blood pressure (95% CI, 0.09
+to 1.11 mm Hg). The estimated association was positive among women and
+close to zero among men.
+
+## Part 2: Homicide Death Rates Across U.S. Regions
+
+I compared age-adjusted homicide death rates across the four U.S. Census
+regions from 2014 to 2024. I used CDC state-level data to see which
+regions had the highest rates and whether the gaps between regions
+changed over time.
+
+The South had the highest average state rate. Its estimated rate was
+2.34 times the Northeast’s in 2014 and 3.02 times the Northeast’s in
+2024. The South’s average state rate fell after 2021, and it remained
+the highest of the four regions in 2024.
 
 # Package index
 
 ## All functions
 
-- [`cdcfiremort`](https://github.com/vjcitn/bst260project-template/reference/cdcfiremort.md)
+- [`cdcfiremort`](https://yifeiwang-1028.github.io/finalproject/reference/cdcfiremort.md)
   : data from CDC on rates of mortality by firearm by state by year
-- [`cdcmurd`](https://github.com/vjcitn/bst260project-template/reference/cdcmurd.md)
+- [`cdcmurd`](https://yifeiwang-1028.github.io/finalproject/reference/cdcmurd.md)
   : data from CDC on homicide rates by state by year
-- [`gunleg`](https://github.com/vjcitn/bst260project-template/reference/gunleg.md)
+- [`gunleg`](https://yifeiwang-1028.github.io/finalproject/reference/gunleg.md)
   : data from RAND corporation on historical record of state
   legislatures actions on firearms control
-- [`waterborne`](https://github.com/vjcitn/bst260project-template/reference/waterborne.md)
+- [`waterborne`](https://yifeiwang-1028.github.io/finalproject/reference/waterborne.md)
   : data from CDC on waterborne and foodborne illness events
 
 # Articles
 
 ### All vignettes
 
-- [Instructions for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/instructions.md):
-- [Stubs for BST260 projects,
-  2026](https://github.com/vjcitn/bst260project-template/articles/stubs.md):
+- [How Homicide Death Rates Changed Across U.S. Regions,
+  2014–2024](https://yifeiwang-1028.github.io/finalproject/articles/cdcmurd.md):
+- [BMI and Systolic Blood Pressure in
+  NHANES](https://yifeiwang-1028.github.io/finalproject/articles/NHANES.md):
+- [Proposal](https://yifeiwang-1028.github.io/finalproject/articles/proposal.md):
