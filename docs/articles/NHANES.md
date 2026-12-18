@@ -200,7 +200,7 @@ hist(analysis$bmi, main = "Distribution of BMI", xlab = "BMI (kg/m²)", ylab = "
 hist(analysis$sbp, main = "Distribution of Systolic Blood Pressure", xlab = "Systolic blood pressure (mm Hg)", ylab = "Number of participants", col = "pink", border = "white")
 ```
 
-![](NHANES_files/figure-html/unnamed-chunk-8-1.png)
+![](NHANES_files/figure-html/nhanes-bmi-sbp-distributions-1.png)
 
 Code
 
@@ -259,7 +259,7 @@ Code
 ggplot(analysis, aes(x = bmi, y = sbp, color = sex)) + geom_point(alpha = 0.12) + geom_smooth(method = "lm", formula = y ~ x, se = TRUE) + labs(x = "BMI (kg/m²)", y = "Systolic blood pressure (mm Hg)", color = "Sex") + theme_minimal()
 ```
 
-![](NHANES_files/figure-html/unnamed-chunk-10-1.png)
+![](NHANES_files/figure-html/nhanes-bmi-sbp-by-sex-1.png)
 
 Before adjustment, BMI showed a slight positive association with
 systolic blood pressure among women but little association among men.
@@ -274,7 +274,7 @@ analysis |> mutate(age_group = cut(age, breaks = c(40, 50, 60, 70, Inf), right =
   labs(x = "Age group", y = "Mean systolic blood pressure (mm Hg)", color = "Sex") + theme_minimal()
 ```
 
-![](NHANES_files/figure-html/unnamed-chunk-11-1.png)
+![](NHANES_files/figure-html/nhanes-sbp-by-age-1.png)
 
 Mean systolic blood pressure increased with age in both women and men,
 supporting the decision to account for age in the adjusted regression
@@ -396,7 +396,7 @@ ggplot(plot_data, aes(x = Group, y = Estimate)) +
   labs(x = NULL, y = "SBP difference (mm Hg)") + theme_minimal()
 ```
 
-![](NHANES_files/figure-html/unnamed-chunk-16-1.png)
+![](NHANES_files/figure-html/nhanes-adjusted-bmi-associations-1.png)
 
 The estimated BMI association was positive in the overall sample and
 among women. Among men, the estimate was close to zero, and the 95%
@@ -416,7 +416,7 @@ old_par <- par(mfrow = c(1, 2))
 plot(fit, which = c(1, 2), pch = 16, cex = 0.4)
 ```
 
-![](NHANES_files/figure-html/unnamed-chunk-17-1.png)
+![](NHANES_files/figure-html/nhanes-model-diagnostics-1.png)
 
 Code
 

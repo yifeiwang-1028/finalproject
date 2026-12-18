@@ -109,6 +109,7 @@ knitr::kable(sample_summary, digits = 2)
 The mean age was 58.45 years, the mean BMI was 29.2 kg/m², and the mean systolic blood pressure was 125.65 mm Hg.
 
 ```{r}
+#| label: nhanes-bmi-sbp-distributions
 #| fig-width: 10
 #| fig-height: 4
 old_par <- par(mfrow = c(1, 2))
@@ -137,6 +138,7 @@ knitr::kable(category_summary, digits = 2)
 Among the 2737 participants, women and men made up similar shares of the sample (51.3% and 48.7%). Nearly two-thirds of participants were White (64.27%), and over half had never smoked (52.32%).
 
 ```{r}
+#| label: nhanes-bmi-sbp-by-sex
 #| fig-height: 5
 ggplot(analysis, aes(x = bmi, y = sbp, color = sex)) + geom_point(alpha = 0.12) + geom_smooth(method = "lm", formula = y ~ x, se = TRUE) + labs(x = "BMI (kg/m²)", y = "Systolic blood pressure (mm Hg)", color = "Sex") + theme_minimal()
 ```
@@ -144,6 +146,7 @@ ggplot(analysis, aes(x = bmi, y = sbp, color = sex)) + geom_point(alpha = 0.12) 
 Before adjustment, BMI showed a slight positive association with systolic blood pressure among women but little association among men.
 
 ```{r}
+#| label: nhanes-sbp-by-age
 #| fig-height: 5
 analysis |> mutate(age_group = cut(age, breaks = c(40, 50, 60, 70, Inf), right = FALSE, labels = c("40–49", "50–59", "60–69", "70+"))) |> ggplot(aes(x = age_group, y = sbp, color = sex, group = sex)) +
   stat_summary(fun = mean, geom = "line") +
@@ -205,6 +208,7 @@ After adjustment, a 5 kg/m² higher BMI was associated with 0.98 mm Hg higher sy
 ### Adjusted BMI associations by sex Figure
 
 ```{r}
+#| label: nhanes-adjusted-bmi-associations
 sex_ci <- as.data.frame(confint(sex_slopes))
 overall_ci <- confint(fit, "bmi5")
 
@@ -226,6 +230,7 @@ The estimated BMI association was positive in the overall sample and among women
 After estimating the BMI–blood pressure association, I checked the main model using a residual-versus-fitted plot and a normal Q–Q plot.
 
 ```{r}
+#| label: nhanes-model-diagnostics
 old_par <- par(mfrow = c(1, 2))
 plot(fit, which = c(1, 2), pch = 16, cex = 0.4)
 par(old_par)
