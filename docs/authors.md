@@ -10,11 +10,11 @@
 Source:
 [`DESCRIPTION`](https://github.com/yifeiwang-1028/finalproject/blob/HEAD/DESCRIPTION)
 
-Wang Y (2026). *finalproject: project code and narrative*. R package
-version 0.0.2, <https://yifeiwang-1028.github.io/finalproject/>.
+Wang Y (2026). *finalproject: BST 260 Final Project*. R package version
+0.0.2, <https://yifeiwang-1028.github.io/finalproject/>.
 
     @Manual{,
-      title = {finalproject: project code and narrative},
+      title = {finalproject: BST 260 Final Project},
       author = {Yifei Wang},
       year = {2026},
       note = {R package version 0.0.2},

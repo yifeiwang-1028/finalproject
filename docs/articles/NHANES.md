@@ -1,5 +1,15 @@
 # BMI and Systolic Blood Pressure in NHANES
 
+## Abstract
+
+A study in England found that higher BMI was associated with higher
+systolic blood pressure ([Bann et al. 2021](#ref-BMI2021)). I looked for
+a similar pattern among adults aged 40 and older in the 2009–2012 NHANES
+data, using one record per participant. After adjustment, a 5 kg/m²
+higher BMI was associated with systolic blood pressure that was 0.60 mm
+Hg higher on average (95% CI, 0.09 to 1.11 mm Hg). The estimated
+association was positive among women and close to zero among men.
+
 ## Research question
 
 Among adults aged 40 and older, how is BMI associated with systolic

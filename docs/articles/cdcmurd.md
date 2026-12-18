@@ -1,5 +1,18 @@
 # How Homicide Death Rates Changed Across U.S. Regions, 2014–2024
 
+## Abstract
+
+A previous study found that firearm homicide trends varied across U.S.
+states from 2014 to 2019 ([Smart et al. 2022](#ref-Death2022)). That
+made me wonder whether similar geographic differences would show up for
+all homicides and how the gaps between regions changed over time. I used
+CDC data to examine how age-adjusted mortality from all homicides
+differed across the four U.S. Census regions from 2014 to 2024. The
+South had the highest average state rate in every year. The estimated
+South-to-Northeast rate ratio rose from 2.34 in 2014 to 3.02 in 2024.
+The log-rate and Gamma models gave similar overall estimates of regional
+differences.
+
 ## Research question
 
 How did age-adjusted homicide mortality rates differ across the four
