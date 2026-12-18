@@ -12,7 +12,7 @@ Do adults with higher BMI tend to have higher systolic blood pressure? I analyze
 
 [Read the full BMI and blood pressure analysis](https://yifeiwang-1028.github.io/finalproject/articles/NHANES.html)
 
-![Adjusted BMI associations in the overall sample and by sex, with 95% confidence intervals](https://yifeiwang-1028.github.io/finalproject/articles/NHANES_files/figure-html/unnamed-chunk-16-1.png)<br>
+![Adjusted BMI associations in the overall sample and by sex, with 95% confidence intervals](man/figures/nhanes-bmi-associations.png)<br>
 *Estimated difference in systolic blood pressure per 5 kg/m² higher BMI, with 95% confidence intervals.*
 
 ## Homicide death rates across U.S. regions
