@@ -6,7 +6,7 @@ Among adults aged 40 and older, how is BMI associated with systolic
 blood pressure after accounting for age, sex, race, education, smoking
 status, and survey cycle?
 
-### NHANES 2009-2012 data
+## Data provenance
 
 The National Health and Nutrition Examination Survey (NHANES) is a U.S.
 survey that collects information through interviews and physical
@@ -15,14 +15,15 @@ systolic blood pressure is measured during the exam. The dataset also
 includes information on age, sex, race and ethnicity, education, and
 smoking history.
 
-## Data source and cleaning
-
 I used the [NHANES R
 package](https://search.r-project.org/CRAN/refmans/NHANES/html/NHANES.html),
 which contains data from the 2009–2010 and 2011–2012 survey cycles. I
-kept records for adults aged 40 and older. Some participants appeared
-more than once because the package dataset was created by resampling. I
-kept one row per participant ID before checking for missing data.
+kept records for adults aged 40 and older. Because `NHANES` is a
+resampled version of `NHANESraw`, some participant IDs appeared more
+than once. The repeated records had identical values for the variables
+used in this analysis. Since the unit of analysis was the individual
+participant, I kept one row per participant ID before evaluating missing
+data.
 
 The outcome was average systolic blood pressure (`BPSysAve`), measured
 in mm Hg. I divided BMI by 5 so the regression coefficient would
@@ -55,6 +56,47 @@ adults <- adults |> mutate(smoking = case_when(
 
 adults <- adults |> select(id, sbp, bmi, bmi5, age, age50, sex, race, education, cycle, smoking) |> distinct(id, .keep_all = TRUE)
 ```
+
+## Initial data structure
+
+Code
+
+``` r
+
+initial_check <- NHANES::NHANES |>
+  filter(Age >= 40) |> summarise(
+    Records = n(),
+    `Unique participants` = n_distinct(ID),
+    `Repeated records` = n() - n_distinct(ID))
+
+knitr::kable(initial_check)
+```
+
+| Records | Unique participants | Repeated records |
+|--------:|--------------------:|-----------------:|
+|    4541 |                2879 |             1662 |
+
+Among adults aged 40 and older, the resampled dataset contained 4541
+records representing 2879 unique participant IDs.
+
+Code
+
+``` r
+
+duplicate_check <- NHANES::NHANES |> filter(Age >= 40) |>
+  distinct(ID, BPSysAve, BMI, Age, Gender, Race1, Education, SurveyYr, Smoke100, SmokeNow) |> count(ID)
+
+table(duplicate_check$n)
+#> 
+#>    1 
+#> 2879
+```
+
+The 1662 additional records belonged to repeated IDs, and the variables
+used in this analysis were identical within each ID. Therefore, I
+retained one row per participant before evaluating missing data.
+
+## Data cleaning
 
 I counted missing values for each model variable, then kept records with
 complete data on all 8 variables. The missing counts can overlap because
@@ -127,8 +169,7 @@ sample.
 
 I summarized age, BMI, and systolic blood pressure for the 2737
 participants with complete data on all 8 variables used in the
-regression. I then plotted systolic blood pressure vs BMI to see what
-the relationship looked like before adjusting for the other variables.
+regression.
 
 Code
 
@@ -147,6 +188,31 @@ knitr::kable(sample_summary, digits = 2)
 
 The mean age was 58.45 years, the mean BMI was 29.2 kg/m², and the mean
 systolic blood pressure was 125.65 mm Hg.
+
+Code
+
+``` r
+
+old_par <- par(mfrow = c(1, 2))
+
+hist(analysis$bmi, main = "Distribution of BMI", xlab = "BMI (kg/m²)", ylab = "Number of participants", col = "pink", border = "white")
+
+hist(analysis$sbp, main = "Distribution of Systolic Blood Pressure", xlab = "Systolic blood pressure (mm Hg)", ylab = "Number of participants", col = "pink", border = "white")
+```
+
+![](NHANES_files/figure-html/unnamed-chunk-8-1.png)
+
+Code
+
+``` r
+
+
+par(old_par)
+```
+
+BMI was concentrated around the overweight ranges, with a longer upper
+tail. Systolic blood pressure also showed a right-skewed distribution,
+with a small number of high values.
 
 Code
 
@@ -190,18 +256,29 @@ Code
 
 ``` r
 
-ggplot(analysis, aes(x = bmi, y = sbp)) +
-  geom_point(alpha = 0.15) +
-  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
-  labs(x = "BMI (kg/m²)", y = "Systolic blood pressure (mm Hg)")
+ggplot(analysis, aes(x = bmi, y = sbp, color = sex)) + geom_point(alpha = 0.12) + geom_smooth(method = "lm", formula = y ~ x, se = TRUE) + labs(x = "BMI (kg/m²)", y = "Systolic blood pressure (mm Hg)", color = "Sex") + theme_minimal()
 ```
 
-![](NHANES_files/figure-html/unnamed-chunk-7-1.png)
+![](NHANES_files/figure-html/unnamed-chunk-10-1.png)
 
-I then plotted systolic blood pressure against BMI to see how the two
-measures were related before adjusting for other variables. Each point
-represents one participant, the fitted line slopes slightly upward, and
-blood pressure varies widely among people with similar BMI values.
+Before adjustment, BMI showed a slight positive association with
+systolic blood pressure among women but little association among men.
+
+Code
+
+``` r
+
+analysis |> mutate(age_group = cut(age, breaks = c(40, 50, 60, 70, Inf), right = FALSE, labels = c("40–49", "50–59", "60–69", "70+"))) |> ggplot(aes(x = age_group, y = sbp, color = sex, group = sex)) +
+  stat_summary(fun = mean, geom = "line") +
+  stat_summary(fun = mean, geom = "point", size = 2) +
+  labs(x = "Age group", y = "Mean systolic blood pressure (mm Hg)", color = "Sex") + theme_minimal()
+```
+
+![](NHANES_files/figure-html/unnamed-chunk-11-1.png)
+
+Mean systolic blood pressure increased with age in both women and men,
+supporting the decision to account for age in the adjusted regression
+model.
 
 ## Adjusted Association Between BMI and Systolic Blood Pressure
 
@@ -223,6 +300,33 @@ round(confint(fit, "bmi5"), digits = 2)
 #> bmi5  0.09   1.11
 ```
 
+### Unadjusted vs adjusted comparison table
+
+Code
+
+``` r
+
+fit_unadjusted <- lm(sbp ~ bmi5, data = analysis)
+
+model_comparison <- data.frame(Model = c("Unadjusted", "Adjusted"), Estimate = c(coef(fit_unadjusted)["bmi5"], coef(fit)["bmi5"]),
+  CI_lower = c(confint(fit_unadjusted, "bmi5")[1], confint(fit, "bmi5")[1]),
+  CI_upper = c(confint(fit_unadjusted, "bmi5")[2], confint(fit, "bmi5")[2])
+)
+
+knitr::kable(model_comparison, digits = 2, col.names = c( "Model", "BMI estimate", "95% CI lower", "95% CI upper"))
+```
+
+| Model      | BMI estimate | 95% CI lower | 95% CI upper |
+|:-----------|-------------:|-------------:|-------------:|
+| Unadjusted |         0.61 |         0.08 |         1.15 |
+| Adjusted   |         0.60 |         0.09 |         1.11 |
+
+The unadjusted and adjusted estimates were similar, suggesting that
+adjustment for the selected covariates had limited influence on the
+estimated BMI association.
+
+Conclusion:
+
 In the adjusted model, a 5 kg/m² higher BMI was associated with a 0.6 mm
 Hg higher systolic blood pressure (95% CI, 0.09 to 1.11 mm Hg). The
 association remained positive after adjustment, and the estimated
@@ -237,28 +341,67 @@ Code
 
 ``` r
 
+library(emmeans)
+#> Welcome to emmeans.
+#> Caution: You lose important information if you filter this package's results.
+#> See '? untidy'
 fit_sex <- lm(sbp ~ bmi5 * sex + age50 + race + education + smoking + cycle, data = analysis)
 
-b <- coef(fit_sex)
-women <- b["bmi5"]
-men <- women + b["bmi5:sexmale"]
+sex_slopes <- emtrends(fit_sex, specs = "sex", var = "bmi5")
 
-round(c(Women = unname(women), Men = unname(men)), digits = 2)
-#> Women   Men 
-#>  0.98 -0.12
-round(confint(fit_sex, "bmi5:sexmale"), digits = 2)
-#>              2.5 % 97.5 %
-#> bmi5:sexmale -2.16  -0.04
+knitr::kable(as.data.frame(confint(sex_slopes)),digits = 2)
+```
+
+| sex    | bmi5.trend |   SE |   df | lower.CL | upper.CL |
+|:-------|-----------:|-----:|-----:|---------:|---------:|
+| female |       0.98 | 0.32 | 2721 |     0.35 |     1.61 |
+| male   |      -0.12 | 0.44 | 2721 |    -0.98 |     0.74 |
+
+Code
+
+``` r
+
+summary(pairs(sex_slopes, reverse = TRUE), infer = TRUE)
+#>  contrast      estimate   SE   df lower.CL upper.CL t.ratio p.value
+#>  male - female     -1.1 0.54 2721    -2.16  -0.0407  -2.036  0.0418
+#> 
+#> Results are averaged over the levels of: race, education, smoking, cycle 
+#> Confidence level used: 0.95
 ```
 
 After adjustment, a 5 kg/m² higher BMI was associated with 0.98 mm Hg
-higher systolic blood pressure among women and a 0.12 mm Hg lower
-systolic blood pressure among men. The estimated association was 0.98 +
-0.12 = 1.1 mm Hg lower among men than women (95% CI for the male-female
-difference, -2.16 to -0.04 mm Hg).
+higher systolic blood pressure among women (95% CI, 0.35, 1.61) and 0.12
+mm Hg lower systolic blood pressure among men (95% CI, -0.98, 0.74). The
+estimated BMI association was 1.10 mm Hg lower among men than women (95%
+CI, −2.16 to −0.04 mm Hg), suggesting that the association may differ by
+sex (p = 0.042).
 
-Looking at women and men separately showed a positive association among
-women and an estimate close to zero among men.
+### Adjusted BMI associations by sex Figure
+
+Code
+
+``` r
+
+sex_ci <- as.data.frame(confint(sex_slopes))
+overall_ci <- confint(fit, "bmi5")
+
+plot_data <- data.frame(Group = c("Overall", "Women", "Men"),
+  Estimate = c(coef(fit)["bmi5"], sex_ci$bmi5.trend),
+  Lower = c(overall_ci[1], sex_ci$lower.CL),
+  Upper = c(overall_ci[2], sex_ci$upper.CL))
+
+ggplot(plot_data, aes(x = Group, y = Estimate)) +
+  geom_pointrange(aes(ymin = Lower, ymax = Upper)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  labs(x = NULL, y = "SBP difference (mm Hg)") + theme_minimal()
+```
+
+![](NHANES_files/figure-html/unnamed-chunk-16-1.png)
+
+The estimated BMI association was positive in the overall sample and
+among women. Among men, the estimate was close to zero, and the 95%
+confidence interval included zero. The interaction analysis suggested
+that the association may differ by sex.
 
 ## Model Checks and Limitations
 
@@ -273,7 +416,7 @@ old_par <- par(mfrow = c(1, 2))
 plot(fit, which = c(1, 2), pch = 16, cex = 0.4)
 ```
 
-![](NHANES_files/figure-html/unnamed-chunk-10-1.png)
+![](NHANES_files/figure-html/unnamed-chunk-17-1.png)
 
 Code
 
@@ -285,6 +428,52 @@ par(old_par)
 The residuals were mostly centered around zero. The upper tail of the
 Q–Q plot rose above the reference line, suggesting that some positive
 residuals were larger than expected under normality.
+
+### Checking linearity
+
+Code
+
+``` r
+
+fit_age2 <- update(fit, . ~ . + I(age50^2))
+anova(fit, fit_age2)
+#> Analysis of Variance Table
+#> 
+#> Model 1: sbp ~ bmi5 + age50 + sex + race + education + smoking + cycle
+#> Model 2: sbp ~ bmi5 + age50 + sex + race + education + smoking + cycle + 
+#>     I(age50^2)
+#>   Res.Df    RSS Df Sum of Sq      F  Pr(>F)  
+#> 1   2722 811839                              
+#> 2   2721 810553  1    1286.4 4.3185 0.03779 *
+#> ---
+#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+fit_bmi2 <- update(fit, . ~ . + I(bmi5^2))
+anova(fit, fit_bmi2)
+#> Analysis of Variance Table
+#> 
+#> Model 1: sbp ~ bmi5 + age50 + sex + race + education + smoking + cycle
+#> Model 2: sbp ~ bmi5 + age50 + sex + race + education + smoking + cycle + 
+#>     I(bmi5^2)
+#>   Res.Df    RSS Df Sum of Sq      F  Pr(>F)  
+#> 1   2722 811839                              
+#> 2   2721 810990  1    849.59 2.8505 0.09146 .
+#> ---
+#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+round(coef(fit_age2)["bmi5"], 2)
+#> bmi5 
+#> 0.65
+round(confint(fit_age2, "bmi5"), 2)
+#>      2.5 % 97.5 %
+#> bmi5  0.14   1.17
+```
+
+Adding a quadratic age term improved model fit, but the estimated BMI
+association changed only from 0.60 to 0.65 mm Hg. Adding a quadratic BMI
+term provided weaker evidence of improved model fit.
+
+### Cook’s distance
 
 I used Cook’s distance to identify the most influential participant and
 refit the model after removing that participant.
@@ -309,6 +498,34 @@ The estimated systolic blood pressure difference per 5 kg/m² higher BMI
 changed from 0.6 to 0.59 mm Hg. The estimated association remained
 positive and nearly the same in size.
 
+### Robust regression
+
+Code
+
+``` r
+
+fit_robust <- MASS::rlm(formula(fit), data = analysis)
+
+fit_sex_robust <- MASS::rlm(formula(fit_sex), data = analysis)
+
+robust_comparison <- data.frame(Model = c("Ordinary least squares", "Robust regression"), Overall = c(coef(fit)["bmi5"], coef(fit_robust)["bmi5"]),
+  Women = c(coef(fit_sex)["bmi5"], coef(fit_sex_robust)["bmi5"]),
+  Men = c(coef(fit_sex)["bmi5"]+ coef(fit_sex)["bmi5:sexmale"], coef(fit_sex_robust)["bmi5"] +
+coef(fit_sex_robust)["bmi5:sexmale"]))
+
+knitr::kable(robust_comparison, digits = 2)
+```
+
+| Model                  | Overall | Women |   Men |
+|:-----------------------|--------:|------:|------:|
+| Ordinary least squares |     0.6 |  0.98 | -0.12 |
+| Robust regression      |     0.7 |  1.03 |  0.09 |
+
+I also fitted robust regression models to examine sensitivity to
+observations with large residuals. The overall BMI association remained
+positive, and the estimated association remained larger among women than
+men.
+
 ### Limitations
 
 Participants excluded because of missing data were slightly older on
@@ -323,10 +540,10 @@ use could affect the observed association.
 Among adults aged 40 and older in this NHANES sample, a 5 kg/m² higher
 BMI was associated with systolic blood pressure that was 0.60 mm Hg
 higher on average after adjustment (95% CI, 0.09 to 1.11 mm Hg). The
-estimated association was positive among women and close to zero among
-men. The differences observed between women and men also suggest that it
-would be useful to report results separately by sex when evaluating
-hypertension prevention programs.
+overall association remained positive after adding a quadratic age term
+and using robust regression. The estimated association was positive
+among women and close to zero among men, suggesting that the association
+may differ by sex.
 
 ## References
 
@@ -349,3 +566,15 @@ Time: Evidence from Multiple Cross-Sectional and Cohort Studies.”
 
 4.  What should I focus on in the Descriptive Results section to help
     readers understand my NHANES sample before adjustment?
+
+5.  How can I create a simple ggplot in R showing mean systolic blood
+    pressure across age groups separately for women and men?
+
+6.  How can I estimate the BMI 95% effect separately for women and men
+    in R?
+
+7.  Do I need to check the linearity assumption for age and BMI using
+    quadratic terms and ANOVA in R?
+
+8.  How can I use robust regression to check whether the estimated BMI
+    associations are sensitive to observations with large residuals?

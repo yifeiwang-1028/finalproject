@@ -6,7 +6,7 @@ How did age-adjusted homicide mortality rates differ across the four
 U.S. Census regions, and how did those differences change from 2014
 through 2024?
 
-## CDC Homicide Data and Reporting Standards
+## Data provenance
 
 Code
 
@@ -31,15 +31,16 @@ page](https://www.cdc.gov/nchs/state-stats/deaths/homicide.html).
 
 The CDC classifies a death as a homicide based on the underlying cause
 recorded on the death certificate (ICD-10 codes `*U01–*U02`, X85–Y09,
-Y87.1)(https://www.cdc.gov/nchs/hus/sources-definitions/cause-of-death.htm).
-It calculates age-adjusted rates by applying the age distribution of the
-2000 U.S. standard population to age-specific death rates. Using the
-same age weights makes the rates easier to compare across states and
-years. The 20 death cutoff comes from the CDC WONDER guidance, which
-flagged rates based on fewer than 20 deaths as unreliable.
-(https://wonder.cdc.gov/wonder/help/mcd.html)
+Y87.1)([National Center for Health Statistics
+2026](#ref-CDCCauseOfDeath)). It calculates age-adjusted rates by
+applying the age distribution of the 2000 U.S. standard population to
+age-specific death rates. Using the same age weights makes the rates
+easier to compare across states and years. The 20 death cutoff comes
+from the CDC WONDER guidance, which flagged rates based on fewer than 20
+deaths as unreliable([Centers for Disease Control and Prevention,
+n.d.](#ref-CDCWonderMCD)).
 
-## Data source and cleaning
+## Data cleaning
 
 I kept the consecutive years 2014–2024 and matched state abbreviations
 to Census regions using R’s state.region. The outcome was the
@@ -440,6 +441,14 @@ where additional prevention resources are most needed and guide efforts
 tailored to each community.
 
 ## References
+
+Centers for Disease Control and Prevention. n.d. “Multiple Cause of
+Death, 1999–2020.” CDC WONDER. Accessed December 17, 2026.
+<https://wonder.cdc.gov/wonder/help/mcd.html>.
+
+National Center for Health Statistics. 2026. “Cause of Death.” Health,
+United States, September 16.
+<https://www.cdc.gov/nchs/hus/sources-definitions/cause-of-death.htm>.
 
 Smart, Rosanna, Terry L. Schell, Andrew R. Morral, and Nancy Nicosia.
 2022. “Geographic Disparities in Rising Rates of Firearm-Related

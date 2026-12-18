@@ -1,6 +1,6 @@
 # BST 260 Final Project
 
-I used two public health datasets to study the association between body mass index (BMI) and systolic blood pressure, and changes in homicide mortality across U.S. regions. Both analyses use R for data cleaning, visualization, regression modeling, and model checks.
+Welcome to my BST 260 final project! I used R to study how body mass index (BMI) relates to systolic blood pressure and how homicide mortality has changed across U.S. regions. Feel free to explore the findings and visualizations below and follow the links to read the full analyses and R code.
 
 ## BMI and systolic blood pressure
 

@@ -54,27 +54,29 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="bst-260-final-project">BST 260 final project<a class="anchor" aria-label="anchor" href="#bst-260-final-project"></a>
+<div class="page-header"><h1 id="bst-260-final-project">BST 260 Final Project<a class="anchor" aria-label="anchor" href="#bst-260-final-project"></a>
 </h1></div>
-<p>Welcome to my BST 260 final project. I used two public datasets to look at how body mass index (BMI) relates to blood pressure and how homicide death rates have changed across U.S. regions.</p>
+<p>Welcome to my BST 260 final project! I used R to study how body mass index (BMI) relates to systolic blood pressure and how homicide mortality has changed across U.S. regions. Feel free to explore the findings and visualizations below and follow the links to read the full analyses and R code.</p>
 <div class="section level2">
 <h2 id="bmi-and-systolic-blood-pressure">BMI and systolic blood pressure<a class="anchor" aria-label="anchor" href="#bmi-and-systolic-blood-pressure"></a>
 </h2>
-<p>Do adults with higher BMI tend to have higher systolic blood pressure? I looked at 2,737 adults aged 40 and older with complete data from the 2009–2012 National Health and Nutrition Examination Survey (NHANES).</p>
+<p>Do adults with higher BMI tend to have higher systolic blood pressure? I analyzed 2,737 unique adults aged 40 and older with complete data from the 2009–2012 National Health and Nutrition Examination Survey (NHANES).</p>
 <ul>
-<li>After adjustment, a 5 kg/m² higher BMI was associated with 0.60 mm Hg higher systolic blood pressure on average (95% CI, 0.09 to 1.11 mm Hg).</li>
-<li>The estimated association was positive among women and close to zero among men.</li>
+<li>A 5 kg/m² higher BMI was associated with 0.60 mm Hg higher systolic blood pressure after adjustment (95% CI, 0.09 to 1.11 mm Hg).</li>
+<li>The estimated association was positive among women and close to zero among men, suggesting that the association may differ by sex.</li>
+<li>The overall association remained positive after adding a quadratic age term and using robust regression.</li>
 </ul>
 <p><a href="https://yifeiwang-1028.github.io/finalproject/articles/NHANES.html">Read the full BMI and blood pressure analysis</a></p>
-<p><img src="https://yifeiwang-1028.github.io/finalproject/articles/NHANES_files/figure-html/unnamed-chunk-7-1.png" alt="Scatterplot of BMI and systolic blood pressure with a fitted line that slopes slightly upward"><br><em>BMI and systolic blood pressure before adjusting for other factors. Each point represents one participant.</em></p>
+<p><img src="reference/figures/nhanes-bmi-associations.png" alt="Adjusted BMI associations in the overall sample and by sex, with 95% confidence intervals"><br><em>Estimated difference in systolic blood pressure per 5 kg/m² higher BMI, with 95% confidence intervals.</em></p>
 </div>
 <div class="section level2">
 <h2 id="homicide-death-rates-across-us-regions">Homicide death rates across U.S. regions<a class="anchor" aria-label="anchor" href="#homicide-death-rates-across-us-regions"></a>
 </h2>
-<p>Which regions had the highest homicide death rates, and did the gaps between regions change? I compared age-adjusted state rates from the CDC across the four U.S. Census regions from 2014 to 2024.</p>
+<p>How did homicide death rates differ across U.S. regions, and did these differences change over time? I compared age-adjusted state homicide mortality rates from the CDC across the four U.S. Census regions from 2014 to 2024.</p>
 <ul>
-<li>The South had the highest average state rate in every year. That average fell after 2021 and remained the highest in 2024.</li>
+<li>The South had the highest average state homicide rate in every year. The average fell after 2021 and remained the highest in 2024.</li>
 <li>The estimated South-to-Northeast rate ratio rose from 2.34 in 2014 to 3.02 in 2024.</li>
+<li>The log-rate and Gamma mixed-effects models gave similar estimates of regional differences.</li>
 </ul>
 <p><a href="https://yifeiwang-1028.github.io/finalproject/articles/cdcmurd.html">Read the full homicide mortality analysis</a></p>
 <p><img src="https://yifeiwang-1028.github.io/finalproject/articles/cdcmurd_files/figure-html/unnamed-chunk-8-1.png" alt="Line chart of mean state homicide death rates by U.S. Census region from 2014 to 2024"><br><em>Each line shows the average of available state rates in one region, giving each state equal weight.</em></p>

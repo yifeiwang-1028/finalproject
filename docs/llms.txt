@@ -1,32 +1,57 @@
-# finalproject
+# BST 260 Final Project
 
-For my project, I used NHANES data to see how BMI relates to blood
-pressure. I also compared homicide death rates across U.S. regions over
-time using CDC data.
+Welcome to my BST 260 final project! I used R to study how body mass
+index (BMI) relates to systolic blood pressure and how homicide
+mortality has changed across U.S. regions. Feel free to explore the
+findings and visualizations below and follow the links to read the full
+analyses and R code.
 
-## Part 1: BMI and Systolic Blood Pressure
+## BMI and systolic blood pressure
 
-I wanted to know whether adults aged 40 and older with higher BMI also
-tended to have higher systolic blood pressure. I used the 2009–2012
-NHANES data, kept one record per person, and ran the analysis on 2737
-participants with complete data.
+Do adults with higher BMI tend to have higher systolic blood pressure? I
+analyzed 2,737 unique adults aged 40 and older with complete data from
+the 2009–2012 National Health and Nutrition Examination Survey (NHANES).
 
-After accounting for age and other factors, a 5 kg/m² higher BMI was
-associated with 0.60 mm Hg higher systolic blood pressure (95% CI, 0.09
-to 1.11 mm Hg). The estimated association was positive among women and
-close to zero among men.
+- A 5 kg/m² higher BMI was associated with 0.60 mm Hg higher systolic
+  blood pressure after adjustment (95% CI, 0.09 to 1.11 mm Hg).
+- The estimated association was positive among women and close to zero
+  among men, suggesting that the association may differ by sex.
+- The overall association remained positive after adding a quadratic age
+  term and using robust regression.
 
-## Part 2: Homicide Death Rates Across U.S. Regions
+[Read the full BMI and blood pressure
+analysis](https://yifeiwang-1028.github.io/finalproject/articles/NHANES.html)
 
-I compared age-adjusted homicide death rates across the four U.S. Census
-regions from 2014 to 2024. I used CDC state-level data to see which
-regions had the highest rates and whether the gaps between regions
-changed over time.
+![Adjusted BMI associations in the overall sample and by sex, with 95%
+confidence intervals](reference/figures/nhanes-bmi-associations.png)\
+*Estimated difference in systolic blood pressure per 5 kg/m² higher BMI,
+with 95% confidence intervals.*
 
-The South had the highest average state rate. Its estimated rate was
-2.34 times the Northeast’s in 2014 and 3.02 times the Northeast’s in
-2024. The South’s average state rate fell after 2021, and it remained
-the highest of the four regions in 2024.
+## Homicide death rates across U.S. regions
+
+How did homicide death rates differ across U.S. regions, and did these
+differences change over time? I compared age-adjusted state homicide
+mortality rates from the CDC across the four U.S. Census regions from
+2014 to 2024.
+
+- The South had the highest average state homicide rate in every year.
+  The average fell after 2021 and remained the highest in 2024.
+- The estimated South-to-Northeast rate ratio rose from 2.34 in 2014 to
+  3.02 in 2024.
+- The log-rate and Gamma mixed-effects models gave similar estimates of
+  regional differences.
+
+[Read the full homicide mortality
+analysis](https://yifeiwang-1028.github.io/finalproject/articles/cdcmurd.html)
+
+![Line chart of mean state homicide death rates by U.S. Census region
+from 2014 to
+2024](https://yifeiwang-1028.github.io/finalproject/articles/cdcmurd_files/figure-html/unnamed-chunk-8-1.png)\
+*Each line shows the average of available state rates in one region,
+giving each state equal weight.*
+
+[Project
+proposal](https://yifeiwang-1028.github.io/finalproject/articles/proposal.html)
 
 # Package index
 
