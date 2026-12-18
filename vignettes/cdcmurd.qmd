@@ -102,6 +102,25 @@ In Washington, D.C., the age-adjusted homicide mortality rate increased from 13.
 ggplot(regional_trends, aes(x = year, y = mean_rate, color = region)) + geom_line() + geom_point() +
   labs(x = "Year", y = "Mean state homicide rate per 100000", color = "Census region")
 ```
+### Homicide rate distributions by region
+
+```{r}
+#| label: cdc-regional-distributions
+#| fig-width: 9
+
+cdc_analysis |> filter(year %in% c(2014, 2021, 2024)) |> ggplot(aes(x = region, y = rate)) + geom_boxplot() + facet_wrap(~year) + coord_flip() + labs(x = NULL, y = "Deaths per 100,000") + theme_minimal()
+```
+The South had the highest median state homicide rate in all three selected years. The median increased from 2014 to 2021 and then declined in 2024.
+
+### State-level homicide trends
+```{r}
+#| label: cdc-state-trends
+#| fig-height: 5
+
+states |> mutate(plot_rate = if_else(usable, rate, NA_real_)) |> ggplot(aes(x = year, y = plot_rate, group = state)) + geom_line(alpha = 0.5, na.rm = TRUE) + geom_point(size = 0.7, alpha = 0.5, na.rm = TRUE) + facet_wrap(~region) + labs(x = "Year", y = "Deaths per 100,000") + theme_minimal()
+```
+
+Homicide rates varied across states, especially in the South. Rates increased in many states around 2020–2021 and declined afterward.
 
 ### Regional Differences in Homicide Mortality After Accounting for Year
 
@@ -158,6 +177,13 @@ kable(south_by_year, digits = 2, col.names = c("Year", "Rate ratio", "95% CI low
 
 The estimated homicide mortality rate in the South was 2.34 times the Northeast rate in 2014, compared with 3.01 times in 2021 and 3.02 times in 2024. The model estimated a wider relative gap in 2024 than in 2014.
 
+```{r}
+#| label: cdc-south-northeast-ratio
+
+ggplot(south_by_year, aes(x = factor(Year), y = est.)) + geom_pointrange(aes(ymin = lower, ymax = upper)) + geom_hline(yintercept = 1, linetype = "dashed") + labs(x = "Year", y = "South-to-Northeast rate ratio") + theme_minimal()
+```
+The estimated South-to-Northeast rate ratio was higher in 2021 and 2024 than in 2014. All three confidence intervals were above 1.
+
 ### Comparing the Log-Rate and Gamma Models
 
 I also fit a Gamma mixed-effects model to see whether the estimated regional differences were similar under a different model for the mortality rates. I used the same observations and predictors as in the log-rate model.
@@ -180,6 +206,7 @@ Both models estimated the largest regional difference between the South and Nort
 The two models gave similar estimates of regional differences. I then checked the residuals to see how well each model fit the state-year data. I plotted residuals against fitted values for both models to check for systematic patterns. I also used a normal Q–Q plot to check the residual distribution of the log-rate model.
 
 ```{r}
+#| label: cdc-model-diagnostics
 log_fitted <- exp(fitted(fit_cdc))
 log_resid <- residuals(fit_cdc, type = "pearson")
 
@@ -227,7 +254,7 @@ Each dot shows a state’s age-adjusted homicide mortality rate in 2024. Darker 
 
 ### Limitations
 
-I excluded 30 of the 550 state-year records because their rates were missing or did not meet the screening criteria. Some regions lost more records than others, so their averages sometimes included a different mix of states from one year to the next. Factors outside the model, such as how urban or rural a state is, may also help explain some of the differences.
+I excluded 30 of the 550 state-year records because their rates were missing or did not meet the screening criteria. Of the 30 excluded state-year records, 21 were from the Northeast. The resulting differences in state coverage across regions and years may affect comparisons. Factors outside the model, such as how urban or rural a state is, may also help explain some of the differences. Residuals from the same state may also be correlated over time.
 
 ### Conclusions
 
@@ -257,3 +284,5 @@ From 2014 to 2024, the South had the highest average state homicide mortality ra
 8.  What longitude and latitude should I use for Alaska and Hawaii on my Leaflet map?
 
 9.  How can I make my Leaflet map easier to read and more visually?
+
+10. How can I use ggplot2 to visualize homicide mortality trends for individual states, with separate panels for each Census region?

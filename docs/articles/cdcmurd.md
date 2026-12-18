@@ -205,6 +205,35 @@ ggplot(regional_trends, aes(x = year, y = mean_rate, color = region)) + geom_lin
 
 ![](cdcmurd_files/figure-html/unnamed-chunk-8-1.png)
 
+### Homicide rate distributions by region
+
+Code
+
+``` r
+
+cdc_analysis |> filter(year %in% c(2014, 2021, 2024)) |> ggplot(aes(x = region, y = rate)) + geom_boxplot() + facet_wrap(~year) + coord_flip() + labs(x = NULL, y = "Deaths per 100,000") + theme_minimal()
+```
+
+![](cdcmurd_files/figure-html/cdc-regional-distributions-1.png)
+
+The South had the highest median state homicide rate in all three
+selected years. The median increased from 2014 to 2021 and then declined
+in 2024.
+
+### State-level homicide trends
+
+Code
+
+``` r
+
+states |> mutate(plot_rate = if_else(usable, rate, NA_real_)) |> ggplot(aes(x = year, y = plot_rate, group = state)) + geom_line(alpha = 0.5, na.rm = TRUE) + geom_point(size = 0.7, alpha = 0.5, na.rm = TRUE) + facet_wrap(~region) + labs(x = "Year", y = "Deaths per 100,000") + theme_minimal()
+```
+
+![](cdcmurd_files/figure-html/cdc-state-trends-1.png)
+
+Homicide rates varied across states, especially in the South. Rates
+increased in many states around 2020–2021 and declined afterward.
+
 ### Regional Differences in Homicide Mortality After Accounting for Year
 
 I wanted to see how homicide mortality rates differed across regions
@@ -307,6 +336,18 @@ The estimated homicide mortality rate in the South was 2.34 times the
 Northeast rate in 2014, compared with 3.01 times in 2021 and 3.02 times
 in 2024. The model estimated a wider relative gap in 2024 than in 2014.
 
+Code
+
+``` r
+
+ggplot(south_by_year, aes(x = factor(Year), y = est.)) + geom_pointrange(aes(ymin = lower, ymax = upper)) + geom_hline(yintercept = 1, linetype = "dashed") + labs(x = "Year", y = "South-to-Northeast rate ratio") + theme_minimal()
+```
+
+![](cdcmurd_files/figure-html/cdc-south-northeast-ratio-1.png)
+
+The estimated South-to-Northeast rate ratio was higher in 2021 and 2024
+than in 2014. All three confidence intervals were above 1.
+
 ### Comparing the Log-Rate and Gamma Models
 
 I also fit a Gamma mixed-effects model to see whether the estimated
@@ -375,7 +416,7 @@ qqnorm(log_resid, main = "Normal Q–Q: log-rate model")
 qqline(log_resid)
 ```
 
-![](cdcmurd_files/figure-html/unnamed-chunk-13-1.png)
+![](cdcmurd_files/figure-html/cdc-model-diagnostics-1.png)
 
 Code
 
@@ -422,11 +463,12 @@ used in this analysis.
 ### Limitations
 
 I excluded 30 of the 550 state-year records because their rates were
-missing or did not meet the screening criteria. Some regions lost more
-records than others, so their averages sometimes included a different
-mix of states from one year to the next. Factors outside the model, such
-as how urban or rural a state is, may also help explain some of the
-differences.
+missing or did not meet the screening criteria. Of the 30 excluded
+state-year records, 21 were from the Northeast. The resulting
+differences in state coverage across regions and years may affect
+comparisons. Factors outside the model, such as how urban or rural a
+state is, may also help explain some of the differences. Residuals from
+the same state may also be correlated over time.
 
 ### Conclusions
 
@@ -482,3 +524,6 @@ Homicide.” *New England Journal of Medicine* 387 (2): 189–91.
     Leaflet map?
 
 9.  How can I make my Leaflet map easier to read and more visually?
+
+10. How can I use ggplot2 to visualize homicide mortality trends for
+    individual states, with separate panels for each Census region?

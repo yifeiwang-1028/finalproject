@@ -2,9 +2,7 @@
 
 Welcome to my BST 260 final project! I used R to study how body mass
 index (BMI) relates to systolic blood pressure and how homicide
-mortality has changed across U.S. regions. Feel free to explore the
-findings and visualizations below and follow the links to read the full
-analyses and R code.
+mortality has changed across U.S. regions.
 
 ## BMI and systolic blood pressure
 
