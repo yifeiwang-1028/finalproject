@@ -18,7 +18,7 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
 How did age-adjusted homicide mortality rates differ across the four U.S. Census regions, and how did those differences change from 2014 through 2024?
 
-## CDC Homicide Data and Reporting Standards
+## Data provenance
 
 ```{r}
 library(dplyr)
@@ -30,7 +30,7 @@ I used the `cdcmurd` dataset from the `finalproject` R package. The data origina
 
 The CDC classifies a death as a homicide based on the underlying cause recorded on the death certificate (ICD-10 codes `*U01–*U02`, X85–Y09, Y87.1)[@CDCCauseOfDeath]. It calculates age-adjusted rates by applying the age distribution of the 2000 U.S. standard population to age-specific death rates. Using the same age weights makes the rates easier to compare across states and years. The 20 death cutoff comes from the CDC WONDER guidance, which flagged rates based on fewer than 20 deaths as unreliable[@CDCWonderMCD].
 
-## Data source and cleaning
+## Data cleaning
 
 I kept the consecutive years 2014–2024 and matched state abbreviations to Census regions using R’s state.region. The outcome was the age-adjusted homicide mortality rate per 100,000 people. I kept Washington, D.C., separate from the regional analysis.
 
