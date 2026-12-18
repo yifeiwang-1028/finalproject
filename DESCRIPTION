@@ -1,5 +1,5 @@
 Package: finalproject
-Title: project code and narrative
+Title: BST 260 Final Project
 Version: 0.0.2
 Authors@R:
     person(given = "Yifei",
@@ -7,10 +7,14 @@ Authors@R:
            role = c("aut", "cre"),
            email = "yifei_wang@hsph.harvard.edu",
            comment = c(ORCID = "0000-0002-1825-0097"))
-Description: provide text on what your project emphasizes and 
-	accomplishes in three or more complete sentences.
+Description: This project analyzes BMI and systolic blood pressure
+    using NHANES data and homicide mortality using CDC data. 
+    It uses regression models and data visualization to examine
+    patterns and associations. It also discusses model diagnostics
+    and limitations.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown
+Suggests: knitr, testthat, rmarkdown, pkgdown, quarto, dplyr, ggplot2,
+    NHANES, emmeans, MASS, nlme, lme4, leaflet
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
