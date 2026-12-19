@@ -11,21 +11,20 @@ format:
 ```{r, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
+
 ## Abstract
 
-A study in England found that higher BMI was associated with higher systolic blood pressure [@BMI2021]. I looked for a similar pattern among adults aged 40 and older in the 2009–2012 NHANES data, using one record per participant. After adjustment, a 5 kg/m² higher BMI was associated with systolic blood pressure that was 0.60 mm Hg higher on average (95% CI, 0.09 to 1.11 mm Hg). The estimated association was positive among women and close to zero among men.
+A study in England found that higher BMI was associated with higher systolic blood pressure [@BMI2021]. I looked for a similar pattern among adults aged 40 and older in the 2009–2012 NHANES data, using one record per participant. After adjustment, a 5 kg/m² higher BMI was associated with systolic blood pressure that was 0.60 mm Hg higher on average (95% CI, 0.09 to 1.11 mm Hg). The estimated association was positive among women and close to zero among men. The overall association remained positive in the sensitivity analyses.
 
-## Research question
+## Research Question
 
 Among adults aged 40 and older, how is BMI associated with systolic blood pressure after accounting for age, sex, race, education, smoking status, and survey cycle?
 
-## Data provenance
+## Data Provenance
 
-The National Health and Nutrition Examination Survey (NHANES) is a U.S. survey that collects information through interviews and physical examinations. BMI is calculated from measured height and weight, and systolic blood pressure is measured during the exam. The dataset also includes information on age, sex, race and ethnicity, education, and smoking history.
+The National Health and Nutrition Examination Survey (NHANES) is a U.S. survey that collects information through interviews and physical examinations. I used the [NHANES R package](https://search.r-project.org/CRAN/refmans/NHANES/html/NHANES.html), which contains data from the 2009–2010 and 2011–2012 survey cycles. I kept records for adults aged 40 and older. Because `NHANES` is a resampled version of `NHANESraw`, some participant IDs appeared more than once. The repeated records had identical values for the variables used in this analysis. Since the unit of analysis was the individual participant, I kept one row per participant ID before evaluating missing data.
 
-I used the [NHANES R package](https://search.r-project.org/CRAN/refmans/NHANES/html/NHANES.html), which contains data from the 2009–2010 and 2011–2012 survey cycles. I kept records for adults aged 40 and older. Because `NHANES` is a resampled version of `NHANESraw`, some participant IDs appeared more than once. The repeated records had identical values for the variables used in this analysis. Since the unit of analysis was the individual participant, I kept one row per participant ID before evaluating missing data.
-
-The outcome was average systolic blood pressure (`BPSysAve`), measured in mm Hg. I divided BMI by 5 so the regression coefficient would correspond to a five-unit difference in BMI, and I centered age at 50. I used `Smoke100` to identify never smokers and `SmokeNow` to distinguish former from current smokers. Their missing `SmokeNow` response reflects a skipped question.
+The outcome was average systolic blood pressure (`BPSysAve`), measured in mm Hg. I divided BMI by 5 so the regression coefficient would correspond to a five-unit difference in BMI, and I centered age at 50. I used `Smoke100` to identify never smokers and `SmokeNow` to distinguish former from current smokers. For never smokers, a missing `SmokeNow` response reflects a skipped question.
 
 ```{r}
 library(dplyr)
@@ -41,7 +40,7 @@ adults <- adults |> mutate(smoking = case_when(
 adults <- adults |> select(id, sbp, bmi, bmi5, age, age50, sex, race, education, cycle, smoking) |> distinct(id, .keep_all = TRUE)
 ```
 
-## Initial data structure
+## Initial Data Structure
 
 ```{r}
 initial_check <- NHANES::NHANES |>
@@ -64,7 +63,7 @@ table(duplicate_check$n)
 
 The 1662 additional records belonged to repeated IDs, and the variables used in this analysis were identical within each ID. Therefore, I retained one row per participant before evaluating missing data.
 
-## Data cleaning
+## Data Cleaning
 
 I counted missing values for each model variable, then kept records with complete data on all 8 variables. The missing counts can overlap because one record can be missing more than one variable.
 
@@ -93,15 +92,13 @@ sample_check <- adults |> mutate(Sample = if_else(included, "Included", "Exclude
 knitr::kable(sample_check, digits = 2)
 ```
 
-Of the 2879 unique participants, 2737 had complete data and were included in the regression. The 142 excluded participants were slightly older on average than those included (59.23 vs 58.45 years). This suggests that the complete case analysis retained a slightly younger sample.
+A total of 2737 unique participants had complete data and were included in the regression. The 142 excluded participants were slightly older on average than those included (59.23 vs 58.45 years). This suggests that the complete case analysis retained a slightly younger sample.
 
 ## Descriptive Results
 
-I summarized age, BMI, and systolic blood pressure for the 2737 participants with complete data on all 8 variables used in the regression.
+I summarized age, BMI, and systolic blood pressure for the 2737 participants on all 8 variables used in the regression.
 
 ```{r}
-library(ggplot2)
-
 sample_summary <- analysis |> summarise(Records = n(), `Mean age (years)` = mean(age), `Mean BMI (kg/m²)` = mean(bmi), `SD BMI` = sd(bmi), `Mean SBP (mm Hg)` = mean(sbp), `SD SBP` = sd(sbp))
 
 knitr::kable(sample_summary, digits = 2)
@@ -109,10 +106,13 @@ knitr::kable(sample_summary, digits = 2)
 
 The mean age was 58.45 years, the mean BMI was 29.2 kg/m², and the mean systolic blood pressure was 125.65 mm Hg.
 
+### Distributions of BMI and Systolic Blood Pressure (Figure)
+
 ```{r}
 #| label: nhanes-bmi-sbp-distributions
 #| fig-width: 10
 #| fig-height: 4
+library(ggplot2)
 old_par <- par(mfrow = c(1, 2))
 
 hist(analysis$bmi, main = "Distribution of BMI", xlab = "BMI (kg/m²)", ylab = "Number of participants", col = "pink", border = "white")
@@ -123,6 +123,8 @@ par(old_par)
 ```
 
 BMI was concentrated around the overweight ranges, with a longer upper tail. Systolic blood pressure also showed a right-skewed distribution, with a small number of high values.
+
+### Sample Characteristics
 
 ```{r}
 categorical_vars <- c(Sex = "sex", `Race/ethnicity` = "race", Education = "education", `Smoking status` = "smoking", `Survey cycle` = "cycle")
@@ -138,6 +140,7 @@ knitr::kable(category_summary, digits = 2)
 
 Among the 2737 participants, women and men made up similar shares of the sample (51.3% and 48.7%). Nearly two-thirds of participants were White (64.27%), and over half had never smoked (52.32%).
 
+### BMI and Blood Pressure by Sex (Figure)
 ```{r}
 #| label: nhanes-bmi-sbp-by-sex
 #| fig-height: 5
@@ -145,6 +148,8 @@ ggplot(analysis, aes(x = bmi, y = sbp, color = sex)) + geom_point(alpha = 0.12) 
 ```
 
 Before adjustment, BMI showed a slight positive association with systolic blood pressure among women but little association among men.
+
+### Mean Systolic Blood Pressure by Age and Sex (Figure)
 
 ```{r}
 #| label: nhanes-sbp-by-age
@@ -168,7 +173,7 @@ round(coef(fit)["bmi5"], digits = 2)
 round(confint(fit, "bmi5"), digits = 2)
 ```
 
-### Unadjusted vs adjusted comparison table
+###	Unadjusted vs. Adjusted Models
 
 ```{r}
 fit_unadjusted <- lm(sbp ~ bmi5, data = analysis)
@@ -183,7 +188,7 @@ knitr::kable(model_comparison, digits = 2, col.names = c( "Model", "BMI estimate
 
 The unadjusted and adjusted estimates were similar, suggesting that adjustment for the selected covariates had limited influence on the estimated BMI association.
 
-Conclusion:
+### Adjusted Model Results
 
 In the adjusted model, a 5 kg/m² higher BMI was associated with a 0.6 mm Hg higher systolic blood pressure (95% CI, 0.09 to 1.11 mm Hg). The association remained positive after adjustment, and the estimated difference in blood pressure was small on average.
 
@@ -199,6 +204,7 @@ sex_slopes <- emtrends(fit_sex, specs = "sex", var = "bmi5")
 
 knitr::kable(as.data.frame(confint(sex_slopes)),digits = 2)
 ```
+### Comparing BMI Slopes by Sex
 
 ```{r}
 summary(pairs(sex_slopes, reverse = TRUE), infer = TRUE)
@@ -206,7 +212,7 @@ summary(pairs(sex_slopes, reverse = TRUE), infer = TRUE)
 
 After adjustment, a 5 kg/m² higher BMI was associated with 0.98 mm Hg higher systolic blood pressure among women (95% CI, 0.35, 1.61) and 0.12 mm Hg lower systolic blood pressure among men (95% CI, -0.98, 0.74). The estimated BMI association was 1.10 mm Hg lower among men than women (95% CI, −2.16 to −0.04 mm Hg), suggesting that the association may differ by sex (p = 0.042).
 
-### Adjusted BMI associations by sex Figure
+### Adjusted BMI Associations by Sex (Figure)
 
 ```{r}
 #| label: nhanes-adjusted-bmi-associations
@@ -226,7 +232,7 @@ ggplot(plot_data, aes(x = Group, y = Estimate)) +
 
 The estimated BMI association was positive in the overall sample and among women. Among men, the estimate was close to zero, and the 95% confidence interval included zero. The interaction analysis suggested that the association may differ by sex.
 
-## Model Checks and Limitations
+## Model Checks and Sensitivity Analyses
 
 After estimating the BMI–blood pressure association, I checked the main model using a residual-versus-fitted plot and a normal Q–Q plot.
 
@@ -239,8 +245,7 @@ par(old_par)
 
 The residuals were mostly centered around zero. The upper tail of the Q–Q plot rose above the reference line, suggesting that some positive residuals were larger than expected under normality.
 
-
-### Checking linearity
+### Checking Linearity
 
 ```{r}
 fit_age2 <- update(fit, . ~ . + I(age50^2))
@@ -252,10 +257,11 @@ anova(fit, fit_bmi2)
 round(coef(fit_age2)["bmi5"], 2)
 round(confint(fit_age2, "bmi5"), 2)
 ```
+
 Adding a quadratic age term improved model fit, but the estimated BMI association changed only from 0.60 to 0.65 mm Hg. Adding a quadratic BMI term provided weaker evidence of improved model fit.
 
+### Cook’s Distance
 
-### Cook’s distance 
 I used Cook’s distance to identify the most influential participant and refit the model after removing that participant.
 
 ```{r}
@@ -271,7 +277,7 @@ round(c(Full_sample = coef(fit)[["bmi5"]], Without_that_ID = coef(fit_check)[["b
 
 The estimated systolic blood pressure difference per 5 kg/m² higher BMI changed from 0.6 to 0.59 mm Hg. The estimated association remained positive and nearly the same in size.
 
-### Robust regression
+### Robust Regression
 
 ```{r}
 fit_robust <- MASS::rlm(formula(fit), data = analysis)
@@ -285,14 +291,14 @@ coef(fit_sex_robust)["bmi5:sexmale"]))
 
 knitr::kable(robust_comparison, digits = 2)
 ```
+
 I also fitted robust regression models to examine sensitivity to observations with large residuals. The overall BMI association remained positive, and the estimated association remained larger among women than men.
 
-
-### Limitations
+## Limitations
 
 Participants excluded because of missing data were slightly older on average than those included. Keeping one row per participant changed the weighting built into the resampled NHANES data, so I interpret the unweighted regression results as associations within this sample. The data are cross-sectional, and factors such as blood pressure medication use could affect the observed association.
 
-### Conclusions
+## Conclusions
 
 Among adults aged 40 and older in this NHANES sample, a 5 kg/m² higher BMI was associated with systolic blood pressure that was 0.60 mm Hg higher on average after adjustment (95% CI, 0.09 to 1.11 mm Hg). The overall association remained positive after adding a quadratic age term and using robust regression. The estimated association was positive among women and close to zero among men, suggesting that the association may differ by sex.
 
@@ -301,7 +307,7 @@ Among adults aged 40 and older in this NHANES sample, a 5 kg/m² higher BMI was 
 ::: {#refs}
 :::
 
-### AI use disclosure
+## AI Use Disclosure
 
 1.  What’s a reasonable way to handle missing data in my NHANES analysis of BMI and systolic blood pressure?
 
@@ -315,6 +321,6 @@ Among adults aged 40 and older in this NHANES sample, a 5 kg/m² higher BMI was 
 
 6.  How can I estimate the BMI 95% effect separately for women and men in R?
 
-7. Do I need to check the linearity assumption for age and BMI using quadratic terms and ANOVA in R?
+7.  Do I need to check the linearity assumption for age and BMI using quadratic terms and ANOVA in R?
 
-8. How can I use robust regression to check whether the estimated BMI associations are sensitive to observations with large residuals?
+8.  How can I use robust regression to check whether the estimated BMI associations are sensitive to observations with large residuals?

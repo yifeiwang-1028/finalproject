@@ -71,15 +71,14 @@
 
     <section class="level2"><h2 id="abstract">Abstract<a class="anchor" aria-label="anchor" href="#abstract"></a>
 </h2>
-<p>A study in England found that higher BMI was associated with higher systolic blood pressure <span class="citation" data-cites="BMI2021">(<a href="#ref-BMI2021" role="doc-biblioref">Bann et al. 2021</a>)</span>. I looked for a similar pattern among adults aged 40 and older in the 2009–2012 NHANES data, using one record per participant. After adjustment, a 5 kg/m² higher BMI was associated with systolic blood pressure that was 0.60 mm Hg higher on average (95% CI, 0.09 to 1.11 mm Hg). The estimated association was positive among women and close to zero among men.</p>
-</section><section class="level2"><h2 id="research-question">Research question<a class="anchor" aria-label="anchor" href="#research-question"></a>
+<p>A study in England found that higher BMI was associated with higher systolic blood pressure <span class="citation" data-cites="BMI2021">(<a href="#ref-BMI2021" role="doc-biblioref">Bann et al. 2021</a>)</span>. I looked for a similar pattern among adults aged 40 and older in the 2009–2012 NHANES data, using one record per participant. After adjustment, a 5 kg/m² higher BMI was associated with systolic blood pressure that was 0.60 mm Hg higher on average (95% CI, 0.09 to 1.11 mm Hg). The estimated association was positive among women and close to zero among men. The overall association remained positive in the sensitivity analyses.</p>
+</section><section class="level2"><h2 id="research-question">Research Question<a class="anchor" aria-label="anchor" href="#research-question"></a>
 </h2>
 <p>Among adults aged 40 and older, how is BMI associated with systolic blood pressure after accounting for age, sex, race, education, smoking status, and survey cycle?</p>
-</section><section class="level2"><h2 id="data-provenance">Data provenance<a class="anchor" aria-label="anchor" href="#data-provenance"></a>
+</section><section class="level2"><h2 id="data-provenance">Data Provenance<a class="anchor" aria-label="anchor" href="#data-provenance"></a>
 </h2>
-<p>The National Health and Nutrition Examination Survey (NHANES) is a U.S. survey that collects information through interviews and physical examinations. BMI is calculated from measured height and weight, and systolic blood pressure is measured during the exam. The dataset also includes information on age, sex, race and ethnicity, education, and smoking history.</p>
-<p>I used the <a href="https://search.r-project.org/CRAN/refmans/NHANES/html/NHANES.html" class="external-link">NHANES R package</a>, which contains data from the 2009–2010 and 2011–2012 survey cycles. I kept records for adults aged 40 and older. Because <code>NHANES</code> is a resampled version of <code>NHANESraw</code>, some participant IDs appeared more than once. The repeated records had identical values for the variables used in this analysis. Since the unit of analysis was the individual participant, I kept one row per participant ID before evaluating missing data.</p>
-<p>The outcome was average systolic blood pressure (<code>BPSysAve</code>), measured in mm Hg. I divided BMI by 5 so the regression coefficient would correspond to a five-unit difference in BMI, and I centered age at 50. I used <code>Smoke100</code> to identify never smokers and <code>SmokeNow</code> to distinguish former from current smokers. Their missing <code>SmokeNow</code> response reflects a skipped question.</p>
+<p>The National Health and Nutrition Examination Survey (NHANES) is a U.S. survey that collects information through interviews and physical examinations. I used the <a href="https://search.r-project.org/CRAN/refmans/NHANES/html/NHANES.html" class="external-link">NHANES R package</a>, which contains data from the 2009–2010 and 2011–2012 survey cycles. I kept records for adults aged 40 and older. Because <code>NHANES</code> is a resampled version of <code>NHANESraw</code>, some participant IDs appeared more than once. The repeated records had identical values for the variables used in this analysis. Since the unit of analysis was the individual participant, I kept one row per participant ID before evaluating missing data.</p>
+<p>The outcome was average systolic blood pressure (<code>BPSysAve</code>), measured in mm Hg. I divided BMI by 5 so the regression coefficient would correspond to a five-unit difference in BMI, and I centered age at 50. I used <code>Smoke100</code> to identify never smokers and <code>SmokeNow</code> to distinguish former from current smokers. For never smokers, a missing <code>SmokeNow</code> response reflects a skipped question.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
@@ -103,7 +102,7 @@
 <span><span class="va">adults</span> <span class="op">&lt;-</span> <span class="va">adults</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">sbp</span>, <span class="va">bmi</span>, <span class="va">bmi5</span>, <span class="va">age</span>, <span class="va">age50</span>, <span class="va">sex</span>, <span class="va">race</span>, <span class="va">education</span>, <span class="va">cycle</span>, <span class="va">smoking</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">id</span>, .keep_all <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
-</section><section class="level2"><h2 id="initial-data-structure">Initial data structure<a class="anchor" aria-label="anchor" href="#initial-data-structure"></a>
+</section><section class="level2"><h2 id="initial-data-structure">Initial Data Structure<a class="anchor" aria-label="anchor" href="#initial-data-structure"></a>
 </h2>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
@@ -142,7 +141,7 @@
 </details>
 </div>
 <p>The 1662 additional records belonged to repeated IDs, and the variables used in this analysis were identical within each ID. Therefore, I retained one row per participant before evaluating missing data.</p>
-</section><section class="level2"><h2 id="data-cleaning">Data cleaning<a class="anchor" aria-label="anchor" href="#data-cleaning"></a>
+</section><section class="level2"><h2 id="data-cleaning">Data Cleaning<a class="anchor" aria-label="anchor" href="#data-cleaning"></a>
 </h2>
 <p>I counted missing values for each model variable, then kept records with complete data on all 8 variables. The missing counts can overlap because one record can be missing more than one variable.</p>
 <div class="cell">
@@ -264,15 +263,13 @@
 </table>
 </div>
 </div>
-<p>Of the 2879 unique participants, 2737 had complete data and were included in the regression. The 142 excluded participants were slightly older on average than those included (59.23 vs 58.45 years). This suggests that the complete case analysis retained a slightly younger sample.</p>
+<p>A total of 2737 unique participants had complete data and were included in the regression. The 142 excluded participants were slightly older on average than those included (59.23 vs 58.45 years). This suggests that the complete case analysis retained a slightly younger sample.</p>
 </section><section class="level2"><h2 id="descriptive-results">Descriptive Results<a class="anchor" aria-label="anchor" href="#descriptive-results"></a>
 </h2>
-<p>I summarized age, BMI, and systolic blood pressure for the 2737 participants with complete data on all 8 variables used in the regression.</p>
+<p>I summarized age, BMI, and systolic blood pressure for the 2737 participants on all 8 variables used in the regression.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">sample_summary</span> <span class="op">&lt;-</span> <span class="va">analysis</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>Records <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, `Mean age (years)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>, `Mean BMI (kg/m²)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">bmi</span><span class="op">)</span>, `SD BMI` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">bmi</span><span class="op">)</span>, `Mean SBP (mm Hg)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">sbp</span><span class="op">)</span>, `SD SBP` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">sbp</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">sample_summary</span> <span class="op">&lt;-</span> <span class="va">analysis</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>Records <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, `Mean age (years)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>, `Mean BMI (kg/m²)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">bmi</span><span class="op">)</span>, `SD BMI` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">bmi</span><span class="op">)</span>, `Mean SBP (mm Hg)` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">sbp</span><span class="op">)</span>, `SD SBP` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">sbp</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">sample_summary</span>, digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output-display">
@@ -305,9 +302,12 @@
 </div>
 </div>
 <p>The mean age was 58.45 years, the mean BMI was 29.2 kg/m², and the mean systolic blood pressure was 125.65 mm Hg.</p>
+<section class="level3"><h3 id="distributions-of-bmi-and-systolic-blood-pressure-figure">Distributions of BMI and Systolic Blood Pressure (Figure)<a class="anchor" aria-label="anchor" href="#distributions-of-bmi-and-systolic-blood-pressure-figure"></a>
+</h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">old_par</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="va">old_par</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mfrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html" class="external-link">hist</a></span><span class="op">(</span><span class="va">analysis</span><span class="op">$</span><span class="va">bmi</span>, main <span class="op">=</span> <span class="st">"Distribution of BMI"</span>, xlab <span class="op">=</span> <span class="st">"BMI (kg/m²)"</span>, ylab <span class="op">=</span> <span class="st">"Number of participants"</span>, col <span class="op">=</span> <span class="st">"pink"</span>, border <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span></span>
 <span></span>
@@ -324,6 +324,8 @@
 </details>
 </div>
 <p>BMI was concentrated around the overweight ranges, with a longer upper tail. Systolic blood pressure also showed a right-skewed distribution, with a small number of high values.</p>
+</section><section class="level3"><h3 id="sample-characteristics">Sample Characteristics<a class="anchor" aria-label="anchor" href="#sample-characteristics"></a>
+</h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">categorical_vars</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Sex <span class="op">=</span> <span class="st">"sex"</span>, `Race/ethnicity` <span class="op">=</span> <span class="st">"race"</span>, Education <span class="op">=</span> <span class="st">"education"</span>, `Smoking status` <span class="op">=</span> <span class="st">"smoking"</span>, `Survey cycle` <span class="op">=</span> <span class="st">"cycle"</span><span class="op">)</span></span>
@@ -450,6 +452,8 @@
 </div>
 </div>
 <p>Among the 2737 participants, women and men made up similar shares of the sample (51.3% and 48.7%). Nearly two-thirds of participants were White (64.27%), and over half had never smoked (52.32%).</p>
+</section><section class="level3"><h3 id="bmi-and-blood-pressure-by-sex-figure">BMI and Blood Pressure by Sex (Figure)<a class="anchor" aria-label="anchor" href="#bmi-and-blood-pressure-by-sex-figure"></a>
+</h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">analysis</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">bmi</span>, y <span class="op">=</span> <span class="va">sbp</span>, color <span class="op">=</span> <span class="va">sex</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>alpha <span class="op">=</span> <span class="fl">0.12</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"lm"</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"BMI (kg/m²)"</span>, y <span class="op">=</span> <span class="st">"Systolic blood pressure (mm Hg)"</span>, color <span class="op">=</span> <span class="st">"Sex"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -461,6 +465,8 @@
 </div>
 </div>
 <p>Before adjustment, BMI showed a slight positive association with systolic blood pressure among women but little association among men.</p>
+</section><section class="level3"><h3 id="mean-systolic-blood-pressure-by-age-and-sex-figure">Mean Systolic Blood Pressure by Age and Sex (Figure)<a class="anchor" aria-label="anchor" href="#mean-systolic-blood-pressure-by-age-and-sex-figure"></a>
+</h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">analysis</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age_group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span><span class="va">age</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">40</span>, <span class="fl">50</span>, <span class="fl">60</span>, <span class="fl">70</span>, <span class="cn">Inf</span><span class="op">)</span>, right <span class="op">=</span> <span class="cn">FALSE</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"40–49"</span>, <span class="st">"50–59"</span>, <span class="st">"60–69"</span>, <span class="st">"70+"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">age_group</span>, y <span class="op">=</span> <span class="va">sbp</span>, color <span class="op">=</span> <span class="va">sex</span>, group <span class="op">=</span> <span class="va">sex</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -475,7 +481,7 @@
 </div>
 </div>
 <p>Mean systolic blood pressure increased with age in both women and men, supporting the decision to account for age in the adjusted regression model.</p>
-</section><section class="level2"><h2 id="adjusted-association-between-bmi-and-systolic-blood-pressure">Adjusted Association Between BMI and Systolic Blood Pressure<a class="anchor" aria-label="anchor" href="#adjusted-association-between-bmi-and-systolic-blood-pressure"></a>
+</section></section><section class="level2"><h2 id="adjusted-association-between-bmi-and-systolic-blood-pressure">Adjusted Association Between BMI and Systolic Blood Pressure<a class="anchor" aria-label="anchor" href="#adjusted-association-between-bmi-and-systolic-blood-pressure"></a>
 </h2>
 <p>I used a linear regression model to estimate the association between BMI and systolic blood pressure, adjusting for age, sex, race, education, smoking status, and survey cycle.</p>
 <div class="cell">
@@ -490,7 +496,7 @@
 <span><span class="co">#&gt; bmi5  0.09   1.11</span></span></code></pre></div>
 </details>
 </div>
-<section class="level3"><h3 id="unadjusted-vs-adjusted-comparison-table">Unadjusted vs adjusted comparison table<a class="anchor" aria-label="anchor" href="#unadjusted-vs-adjusted-comparison-table"></a>
+<section class="level3"><h3 id="unadjusted-vs--adjusted-models">Unadjusted vs. Adjusted Models<a class="anchor" aria-label="anchor" href="#unadjusted-vs--adjusted-models"></a>
 </h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
@@ -528,7 +534,8 @@
 </div>
 </div>
 <p>The unadjusted and adjusted estimates were similar, suggesting that adjustment for the selected covariates had limited influence on the estimated BMI association.</p>
-<p>Conclusion:</p>
+</section><section class="level3"><h3 id="adjusted-model-results">Adjusted Model Results<a class="anchor" aria-label="anchor" href="#adjusted-model-results"></a>
+</h3>
 <p>In the adjusted model, a 5 kg/m² higher BMI was associated with a 0.6 mm Hg higher systolic blood pressure (95% CI, 0.09 to 1.11 mm Hg). The association remained positive after adjustment, and the estimated difference in blood pressure was small on average.</p>
 </section></section><section class="level2"><h2 id="does-the-bmi-association-differ-by-sex">Does the BMI Association Differ by Sex?<a class="anchor" aria-label="anchor" href="#does-the-bmi-association-differ-by-sex"></a>
 </h2>
@@ -575,6 +582,8 @@
 </table>
 </div>
 </div>
+<section class="level3"><h3 id="comparing-bmi-slopes-by-sex">Comparing BMI Slopes by Sex<a class="anchor" aria-label="anchor" href="#comparing-bmi-slopes-by-sex"></a>
+</h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/graphics/pairs.html" class="external-link">pairs</a></span><span class="op">(</span><span class="va">sex_slopes</span>, reverse <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, infer <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
@@ -586,7 +595,7 @@
 </details>
 </div>
 <p>After adjustment, a 5 kg/m² higher BMI was associated with 0.98 mm Hg higher systolic blood pressure among women (95% CI, 0.35, 1.61) and 0.12 mm Hg lower systolic blood pressure among men (95% CI, -0.98, 0.74). The estimated BMI association was 1.10 mm Hg lower among men than women (95% CI, −2.16 to −0.04 mm Hg), suggesting that the association may differ by sex (p = 0.042).</p>
-<section class="level3"><h3 id="adjusted-bmi-associations-by-sex-figure">Adjusted BMI associations by sex Figure<a class="anchor" aria-label="anchor" href="#adjusted-bmi-associations-by-sex-figure"></a>
+</section><section class="level3"><h3 id="adjusted-bmi-associations-by-sex-figure">Adjusted BMI Associations by Sex (Figure)<a class="anchor" aria-label="anchor" href="#adjusted-bmi-associations-by-sex-figure"></a>
 </h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
@@ -610,7 +619,7 @@
 </div>
 </div>
 <p>The estimated BMI association was positive in the overall sample and among women. Among men, the estimate was close to zero, and the 95% confidence interval included zero. The interaction analysis suggested that the association may differ by sex.</p>
-</section></section><section class="level2"><h2 id="model-checks-and-limitations">Model Checks and Limitations<a class="anchor" aria-label="anchor" href="#model-checks-and-limitations"></a>
+</section></section><section class="level2"><h2 id="model-checks-and-sensitivity-analyses">Model Checks and Sensitivity Analyses<a class="anchor" aria-label="anchor" href="#model-checks-and-sensitivity-analyses"></a>
 </h2>
 <p>After estimating the BMI–blood pressure association, I checked the main model using a residual-versus-fitted plot and a normal Q–Q plot.</p>
 <div class="cell">
@@ -628,7 +637,7 @@
 </details>
 </div>
 <p>The residuals were mostly centered around zero. The upper tail of the Q–Q plot rose above the reference line, suggesting that some positive residuals were larger than expected under normality.</p>
-<section class="level3"><h3 id="checking-linearity">Checking linearity<a class="anchor" aria-label="anchor" href="#checking-linearity"></a>
+<section class="level3"><h3 id="checking-linearity">Checking Linearity<a class="anchor" aria-label="anchor" href="#checking-linearity"></a>
 </h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb20"><pre class="downlit sourceCode r">
@@ -667,7 +676,7 @@
 </details>
 </div>
 <p>Adding a quadratic age term improved model fit, but the estimated BMI association changed only from 0.60 to 0.65 mm Hg. Adding a quadratic BMI term provided weaker evidence of improved model fit.</p>
-</section><section class="level3"><h3 id="cooks-distance">Cook’s distance<a class="anchor" aria-label="anchor" href="#cooks-distance"></a>
+</section><section class="level3"><h3 id="cooks-distance">Cook’s Distance<a class="anchor" aria-label="anchor" href="#cooks-distance"></a>
 </h3>
 <p>I used Cook’s distance to identify the most influential participant and refit the model after removing that participant.</p>
 <div class="cell">
@@ -685,7 +694,7 @@
 </details>
 </div>
 <p>The estimated systolic blood pressure difference per 5 kg/m² higher BMI changed from 0.6 to 0.59 mm Hg. The estimated association remained positive and nearly the same in size.</p>
-</section><section class="level3"><h3 id="robust-regression">Robust regression<a class="anchor" aria-label="anchor" href="#robust-regression"></a>
+</section><section class="level3"><h3 id="robust-regression">Robust Regression<a class="anchor" aria-label="anchor" href="#robust-regression"></a>
 </h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb22"><pre class="downlit sourceCode r">
@@ -725,21 +734,21 @@
 </div>
 </div>
 <p>I also fitted robust regression models to examine sensitivity to observations with large residuals. The overall BMI association remained positive, and the estimated association remained larger among women than men.</p>
-</section><section class="level3"><h3 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
-</h3>
+</section></section><section class="level2"><h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
+</h2>
 <p>Participants excluded because of missing data were slightly older on average than those included. Keeping one row per participant changed the weighting built into the resampled NHANES data, so I interpret the unweighted regression results as associations within this sample. The data are cross-sectional, and factors such as blood pressure medication use could affect the observed association.</p>
-</section><section class="level3"><h3 id="conclusions">Conclusions<a class="anchor" aria-label="anchor" href="#conclusions"></a>
-</h3>
+</section><section class="level2"><h2 id="conclusions">Conclusions<a class="anchor" aria-label="anchor" href="#conclusions"></a>
+</h2>
 <p>Among adults aged 40 and older in this NHANES sample, a 5 kg/m² higher BMI was associated with systolic blood pressure that was 0.60 mm Hg higher on average after adjustment (95% CI, 0.09 to 1.11 mm Hg). The overall association remained positive after adding a quadratic age term and using robust regression. The estimated association was positive among women and close to zero among men, suggesting that the association may differ by sex.</p>
-</section></section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-BMI2021" class="csl-entry" role="listitem">
 Bann, David, Shaun Scholes, Rebecca Hardy, and Dara O’Neill. 2021. <span>“Changes in the Body Mass Index and Blood Pressure Association Across Time: Evidence from Multiple Cross-Sectional and Cohort Studies.”</span> <em>Preventive Medicine</em> 153: 106825. <a href="https://doi.org/10.1016/j.ypmed.2021.106825" class="external-link">https://doi.org/10.1016/j.ypmed.2021.106825</a>.
 </div>
 </div>
-<section class="level3"><h3 id="ai-use-disclosure">AI use disclosure<a class="anchor" aria-label="anchor" href="#ai-use-disclosure"></a>
-</h3>
+</section><section class="level2"><h2 id="ai-use-disclosure">AI Use Disclosure<a class="anchor" aria-label="anchor" href="#ai-use-disclosure"></a>
+</h2>
 <ol type="1">
 <li><p>What’s a reasonable way to handle missing data in my NHANES analysis of BMI and systolic blood pressure?</p></li>
 <li><p>What R code can I use to classify NHANES participants as never, former, or current smokers based on Smoke100 and SmokeNow?</p></li>
@@ -749,7 +758,7 @@ Bann, David, Shaun Scholes, Rebecca Hardy, and Dara O’Neill. 2021. <span>“Ch
 <li><p>How can I estimate the BMI 95% effect separately for women and men in R?</p></li>
 <li><p>Do I need to check the linearity assumption for age and BMI using quadratic terms and ANOVA in R?</p></li>
 <li><p>How can I use robust regression to check whether the estimated BMI associations are sensitive to observations with large residuals?</p></li>
-</ol></section></section><script id="quarto-html-after-body" type="application/javascript">
+</ol></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);

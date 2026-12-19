@@ -76,10 +76,10 @@
     <section class="level2"><h2 id="abstract">Abstract<a class="anchor" aria-label="anchor" href="#abstract"></a>
 </h2>
 <p>A previous study found that firearm homicide trends varied across U.S. states from 2014 to 2019 <span class="citation" data-cites="Death2022">(<a href="#ref-Death2022" role="doc-biblioref">Smart et al. 2022</a>)</span>. That made me wonder whether similar geographic differences would show up for all homicides and how the gaps between regions changed over time. I used CDC data to examine how age-adjusted mortality from all homicides differed across the four U.S. Census regions from 2014 to 2024. The South had the highest average state rate in every year. The estimated South-to-Northeast rate ratio rose from 2.34 in 2014 to 3.02 in 2024. The log-rate and Gamma models gave similar overall estimates of regional differences.</p>
-</section><section class="level2"><h2 id="research-question">Research question<a class="anchor" aria-label="anchor" href="#research-question"></a>
+</section><section class="level2"><h2 id="research-question">Research Question<a class="anchor" aria-label="anchor" href="#research-question"></a>
 </h2>
 <p>How did age-adjusted homicide mortality rates differ across the four U.S. Census regions, and how did those differences change from 2014 through 2024?</p>
-</section><section class="level2"><h2 id="data-provenance">Data provenance<a class="anchor" aria-label="anchor" href="#data-provenance"></a>
+</section><section class="level2"><h2 id="data-provenance">Data Provenance<a class="anchor" aria-label="anchor" href="#data-provenance"></a>
 </h2>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
@@ -98,7 +98,7 @@
 </div>
 <p>I used the <code>cdcmurd</code> dataset from the <code>finalproject</code> R package. The data originally came from the <a href="https://www.cdc.gov/nchs/state-stats/deaths/homicide.html" class="external-link">CDC/NCHS Homicide Mortality page</a>.</p>
 <p>The CDC classifies a death as a homicide based on the underlying cause recorded on the death certificate (ICD-10 codes <code>*U01–*U02</code>, X85–Y09, Y87.1)<span class="citation" data-cites="CDCCauseOfDeath">(<a href="#ref-CDCCauseOfDeath" role="doc-biblioref">National Center for Health Statistics 2026</a>)</span>. It calculates age-adjusted rates by applying the age distribution of the 2000 U.S. standard population to age-specific death rates. Using the same age weights makes the rates easier to compare across states and years. The 20 death cutoff comes from the CDC WONDER guidance, which flagged rates based on fewer than 20 deaths as unreliable<span class="citation" data-cites="CDCWonderMCD">(<a href="#ref-CDCWonderMCD" role="doc-biblioref">Centers for Disease Control and Prevention, n.d.</a>)</span>.</p>
-</section><section class="level2"><h2 id="data-cleaning">Data cleaning<a class="anchor" aria-label="anchor" href="#data-cleaning"></a>
+</section><section class="level2"><h2 id="data-cleaning">Data Cleaning<a class="anchor" aria-label="anchor" href="#data-cleaning"></a>
 </h2>
 <p>I kept the consecutive years 2014–2024 and matched state abbreviations to Census regions using R’s state.region. The outcome was the age-adjusted homicide mortality rate per 100,000 people. I kept Washington, D.C., separate from the regional analysis.</p>
 <p>I kept state-years with a positive rate and at least 20 reported deaths(CDC WONDER cutoff).</p>
@@ -391,7 +391,7 @@
 </table>
 </div>
 </div>
-<p>I found that 4 records had a rate of 0 but still reporting homicide deaths.</p>
+<p>Four records had a rate of zero despite reporting homicide deaths. All four were excluded from the analysis.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cdc_analysis</span> <span class="op">&lt;-</span> <span class="va">states</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">usable</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>year_factor <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span><span class="op">)</span></span>
@@ -405,13 +405,11 @@
 </details>
 </div>
 <p>After screening, 520 of the 550 state-year records remained.</p>
-<section class="level3"><h3 id="descriptive-results">Descriptive Results<a class="anchor" aria-label="anchor" href="#descriptive-results"></a>
-</h3>
+</section><section class="level2"><h2 id="descriptive-results">Descriptive Results<a class="anchor" aria-label="anchor" href="#descriptive-results"></a>
+</h2>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">regional_trends</span> <span class="op">&lt;-</span> <span class="va">cdc_analysis</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">region</span>, <span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>states_included <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, mean_rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">rate</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">regional_trends</span> <span class="op">&lt;-</span> <span class="va">cdc_analysis</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">region</span>, <span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>states_included <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, mean_rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">rate</span><span class="op">)</span>, .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">regional_trends</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2014</span>, <span class="fl">2021</span>, <span class="fl">2024</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
@@ -501,6 +499,8 @@
 </div>
 </div>
 <p>I averaged the available state rates within each region and year, giving each state equal weight. The South had the highest average state rate in every year. Its average rose from 6.95 deaths per 100000 in 2014 to 11.94 in 2021, then fell to 9.16 in 2024.</p>
+<section class="level3"><h3 id="homicide-rates-in-washington-d-c--table">Homicide Rates in Washington, D.C. (Table)<a class="anchor" aria-label="anchor" href="#homicide-rates-in-washington-d-c--table"></a>
+</h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dc</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">year</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2014</span>, <span class="fl">2021</span>, <span class="fl">2024</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">year</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span>Year <span class="op">=</span> <span class="va">year</span>, `Deaths per 100,000` <span class="op">=</span> <span class="va">rate</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
@@ -528,9 +528,12 @@
 </div>
 </div>
 <p>In Washington, D.C., the age-adjusted homicide mortality rate increased from 13.7 per 100000 in 2014 to 30 in 2021, and 23.3 in 2024.</p>
+</section><section class="level3"><h3 id="regional-homicide-trends-figure">Regional Homicide Trends (Figure)<a class="anchor" aria-label="anchor" href="#regional-homicide-trends-figure"></a>
+</h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">regional_trends</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">year</span>, y <span class="op">=</span> <span class="va">mean_rate</span>, color <span class="op">=</span> <span class="va">region</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">regional_trends</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">year</span>, y <span class="op">=</span> <span class="va">mean_rate</span>, color <span class="op">=</span> <span class="va">region</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Year"</span>, y <span class="op">=</span> <span class="st">"Mean state homicide rate per 100000"</span>, color <span class="op">=</span> <span class="st">"Census region"</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output-display">
 <div>
@@ -539,7 +542,7 @@
 </div>
 </div>
 </div>
-</section><section class="level3"><h3 id="homicide-rate-distributions-by-region">Homicide rate distributions by region<a class="anchor" aria-label="anchor" href="#homicide-rate-distributions-by-region"></a>
+</section><section class="level3"><h3 id="homicide-rate-distributions-by-region-figure">Homicide Rate Distributions by Region (Figure)<a class="anchor" aria-label="anchor" href="#homicide-rate-distributions-by-region-figure"></a>
 </h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
@@ -552,7 +555,7 @@
 </div>
 </div>
 <p>The South had the highest median state homicide rate in all three selected years. The median increased from 2014 to 2021 and then declined in 2024.</p>
-</section><section class="level3"><h3 id="state-level-homicide-trends">State-level homicide trends<a class="anchor" aria-label="anchor" href="#state-level-homicide-trends"></a>
+</section><section class="level3"><h3 id="state-level-homicide-trends-figure">State-Level Homicide Trends (Figure)<a class="anchor" aria-label="anchor" href="#state-level-homicide-trends-figure"></a>
 </h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
@@ -565,8 +568,8 @@
 </div>
 </div>
 <p>Homicide rates varied across states, especially in the South. Rates increased in many states around 2020–2021 and declined afterward.</p>
-</section><section class="level3"><h3 id="regional-differences-in-homicide-mortality-after-accounting-for-year">Regional Differences in Homicide Mortality After Accounting for Year<a class="anchor" aria-label="anchor" href="#regional-differences-in-homicide-mortality-after-accounting-for-year"></a>
-</h3>
+</section></section><section class="level2"><h2 id="regional-differences-in-homicide-mortality-after-accounting-for-year">Regional Differences in Homicide Mortality After Accounting for Year<a class="anchor" aria-label="anchor" href="#regional-differences-in-homicide-mortality-after-accounting-for-year"></a>
+</h2>
 <p>I wanted to see how homicide mortality rates differed across regions after accounting for year-to-year changes. Since each state contributed data for multiple years, I used a mixed-effects model that allowed each state to have its own baseline rate. I modeled the log of the mortality rate and used the Northeast as the reference region. I report the comparisons as rate ratios.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
@@ -617,8 +620,8 @@
 </div>
 </div>
 <p>After accounting for calendar year, the estimated homicide mortality rate in the South was 2.82 times the rate in the Northeast (95% CI, 1.99 to 3.98).</p>
-</section><section class="level3"><h3 id="did-regional-differences-change-over-time">Did Regional Differences Change Over Time?<a class="anchor" aria-label="anchor" href="#did-regional-differences-change-over-time"></a>
-</h3>
+</section><section class="level2"><h2 id="did-regional-differences-change-over-time">Did Regional Differences Change Over Time?<a class="anchor" aria-label="anchor" href="#did-regional-differences-change-over-time"></a>
+</h2>
 <p>I added a region-by-year interaction to see whether the differences between regions changed over time.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
@@ -636,8 +639,8 @@
 </details>
 </div>
 <p>The likelihood-ratio test provided evidence that regional differences in homicide mortality varied across years (χ² = 50.75316, p = 0.0103).</p>
-</section><section class="level3"><h3 id="how-the-southnortheast-gap-changed">How the South–Northeast Gap Changed?<a class="anchor" aria-label="anchor" href="#how-the-southnortheast-gap-changed"></a>
-</h3>
+</section><section class="level2"><h2 id="how-did-the-southnortheast-gap-change">How Did the South–Northeast Gap Change?<a class="anchor" aria-label="anchor" href="#how-did-the-southnortheast-gap-change"></a>
+</h2>
 <p>The interaction test suggested that regional differences changed over time. I focused on the South because it had the highest average state homicide rate in every year, and I compared it with the Northeast, the model’s reference region. I estimated the South-to-Northeast rate ratio in 2014, 2021, and 2024.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
@@ -686,6 +689,8 @@
 </div>
 </div>
 <p>The estimated homicide mortality rate in the South was 2.34 times the Northeast rate in 2014, compared with 3.01 times in 2021 and 3.02 times in 2024. The model estimated a wider relative gap in 2024 than in 2014.</p>
+<section class="level3"><h3 id="south-to-northeast-rate-ratios-figure">South-to-Northeast Rate Ratios (Figure)<a class="anchor" aria-label="anchor" href="#south-to-northeast-rate-ratios-figure"></a>
+</h3>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">south_by_year</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">Year</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">est.</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_linerange.html" class="external-link">geom_pointrange</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">lower</span>, ymax <span class="op">=</span> <span class="va">upper</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">1</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Year"</span>, y <span class="op">=</span> <span class="st">"South-to-Northeast rate ratio"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -697,8 +702,8 @@
 </div>
 </div>
 <p>The estimated South-to-Northeast rate ratio was higher in 2021 and 2024 than in 2014. All three confidence intervals were above 1.</p>
-</section><section class="level3"><h3 id="comparing-the-log-rate-and-gamma-models">Comparing the Log-Rate and Gamma Models<a class="anchor" aria-label="anchor" href="#comparing-the-log-rate-and-gamma-models"></a>
-</h3>
+</section></section><section class="level2"><h2 id="comparing-the-log-rate-and-gamma-models">Comparing the Log-Rate and Gamma Models<a class="anchor" aria-label="anchor" href="#comparing-the-log-rate-and-gamma-models"></a>
+</h2>
 <p>I also fit a Gamma mixed-effects model to see whether the estimated regional differences were similar under a different model for the mortality rates. I used the same observations and predictors as in the log-rate model.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
@@ -744,8 +749,8 @@
 </div>
 </div>
 <p>Both models estimated the largest regional difference between the South and Northeast. The estimated rate ratio was 2.82 in the log-rate model and 2.79 in the Gamma model.</p>
-</section><section class="level3"><h3 id="model-diagnostics">Model Diagnostics<a class="anchor" aria-label="anchor" href="#model-diagnostics"></a>
-</h3>
+</section><section class="level2"><h2 id="model-diagnostics">Model Diagnostics<a class="anchor" aria-label="anchor" href="#model-diagnostics"></a>
+</h2>
 <p>The two models gave similar estimates of regional differences. I then checked the residuals to see how well each model fit the state-year data. I plotted residuals against fitted values for both models to check for systematic patterns. I also used a normal Q–Q plot to check the residual distribution of the log-rate model.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
@@ -778,8 +783,8 @@
 </details>
 </div>
 <p>For both models, residuals were mostly centered around zero and appeared more spread out at lower fitted rates. The log-rate model’s Q–Q plot followed the reference line in the middle and departed from it at both ends, suggesting more extreme residuals than expected under normality.</p>
-</section><section class="level3"><h3 id="state-homicide-mortality-in-2024map">State Homicide Mortality in 2024(Map)<a class="anchor" aria-label="anchor" href="#state-homicide-mortality-in-2024map"></a>
-</h3>
+</section><section class="level2"><h2 id="state-homicide-mortality-in-2024-map">State Homicide Mortality in 2024 (Map)<a class="anchor" aria-label="anchor" href="#state-homicide-mortality-in-2024-map"></a>
+</h2>
 <p>I used an interactive map to show where homicide mortality rates were higher or lower in 2024, the most recent year in the dataset.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
@@ -797,18 +802,18 @@
 <span></span>
 <span><span class="fu"><a href="https://rstudio.github.io/leaflet/reference/leaflet.html" class="external-link">leaflet</a></span><span class="op">(</span><span class="va">map_2024</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rstudio.github.io/leaflet/reference/map-layers.html" class="external-link">addTiles</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rstudio.github.io/leaflet/reference/map-methods.html" class="external-link">fitBounds</a></span><span class="op">(</span><span class="op">-</span><span class="fl">160</span>, <span class="fl">18</span>, <span class="op">-</span><span class="fl">66</span>, <span class="fl">65</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rstudio.github.io/leaflet/reference/map-layers.html" class="external-link">addCircleMarkers</a></span><span class="op">(</span>lng <span class="op">=</span> <span class="op">~</span><span class="va">lon</span>, lat <span class="op">=</span> <span class="op">~</span><span class="va">lat</span>, fillColor <span class="op">=</span> <span class="op">~</span><span class="fu">pal</span><span class="op">(</span><span class="va">map_rate</span><span class="op">)</span>, radius <span class="op">=</span> <span class="fl">6</span>, fillOpacity <span class="op">=</span> <span class="fl">0.9</span>, stroke <span class="op">=</span> <span class="cn">FALSE</span>, label <span class="op">=</span> <span class="op">~</span><span class="va">state</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rstudio.github.io/leaflet/reference/addLegend.html" class="external-link">addLegend</a></span><span class="op">(</span>pal <span class="op">=</span> <span class="va">pal</span>, values <span class="op">=</span> <span class="op">~</span><span class="va">map_rate</span>, title <span class="op">=</span> <span class="st">"Deaths per 100,000"</span>, na.label <span class="op">=</span> <span class="st">"Rate excluded"</span><span class="op">)</span></span></code></pre></div>
 </details><div class="cell-output-display">
-<div class="leaflet html-widget html-fill-item" id="htmlwidget-70a92e97a0fa2f6ba659" style="width:672px;height:480px;"></div>
-<script type="application/json" data-for="htmlwidget-70a92e97a0fa2f6ba659">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"https://openstreetmap.org/copyright/\">OpenStreetMap<\/a>,  <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL<\/a>"}]},{"method":"addCircleMarkers","args":[[32.5901,63.35,34.2192,34.7336,36.5341,38.6777,41.5928,38.6777,27.8744,32.3329,19.83,43.5648,40.0495,40.0495,41.9358,38.4204,37.3915,30.6181,45.6226,39.2778,42.3645,43.1361,46.3943,32.6758,38.3347,46.823,41.3356,39.1063,43.3934,39.9637,34.4764,43.1361,35.4195,47.2517,40.221,35.5053,43.9078,40.9069,41.5928,33.619,44.3365,35.6767,31.3897,39.1063,44.2508,37.563,47.4231,38.4204,44.5937,43.0504],[-86.7509,-152.84,-111.625,-92.2992,-119.773,-105.513,-72.3573,-74.9841,-81.685,-83.3736,-155.5,-113.93,-89.3776,-86.0808,-93.37139999999999,-98.1156,-84.76739999999999,-92.2724,-68.98009999999999,-76.6459,-71.58,-84.687,-94.60429999999999,-89.8065,-92.5137,-109.32,-99.5898,-116.851,-71.39239999999999,-74.2336,-105.942,-75.14490000000001,-78.4686,-100.099,-82.5963,-97.12390000000001,-120.068,-77.45,-71.12439999999999,-80.5056,-99.7238,-86.456,-98.78570000000001,-111.33,-72.545,-78.20050000000001,-119.746,-80.6665,-89.9941,-107.256],6,null,null,{"interactive":true,"className":"","stroke":false,"color":"#03F","weight":5,"opacity":0.5,"fill":true,"fillColor":["#F94828","#FFC05B","#FED774","#FEB24C","#FFE997","#FFE38C","#FFF5B4","#FFCE6A","#FFE085","#FEA747","#FFF7B8","#FFFFCC","#FEAF4B","#FFC763","#FFF2AD","#FFDF83","#FFCC68","#E31B1C","#FFF9BC","#FEAA48","#FFFCC4","#FFDE81","#FFF2AD","#800026","#FEA446","#FFE997","#FFF4B2","#FFCC68","pink","#FFF6B6","#FA4A29","#FFF1AB","#FFBF59","#FFF9BE","#FED370","#FFC965","#FFEDA1","#FFDF83","#FFFDC8","#FE9B42","#FED370","#FE9A41","#FEDC7D","#FFFBC2","#FFF4B0","#FFDF83","#FFEA99","#FEDC7D","#FFE692","#FFE692"],"fillOpacity":0.9},null,null,null,null,["AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addLegend","args":[{"colors":["#FFFFCC , #FFFDC8 1.11731843575419%, #FFEDA1 12.2905027932961%, #FEDB7B 23.463687150838%, #FEBB56 34.6368715083799%, #FE9A41 45.8100558659218%, #FD6D32 56.9832402234637%, #F13A24 68.1564245810056%, #D61220 79.3296089385475%, #AE0026 90.5027932960894%, #800026 "],"labels":["2","4","6","8","10","12","14","16","18"],"na_color":"pink","na_label":"Rate excluded","opacity":0.5,"position":"topright","type":"numeric","title":"Deaths per 100,000","extra":{"p_1":0.0111731843575419,"p_n":0.9050279329608939},"layerId":null,"className":"info legend","group":null}]}],"fitBounds":[18,-160,65,-66,[]],"limits":{"lat":[19.83,63.35],"lng":[-155.5,-68.98009999999999]}},"evals":[],"jsHooks":[]}</script>
+<div class="leaflet html-widget html-fill-item" id="htmlwidget-2ae1bae9525fa91540f3" style="width:672px;height:480px;"></div>
+<script type="application/json" data-for="htmlwidget-2ae1bae9525fa91540f3">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"https://openstreetmap.org/copyright/\">OpenStreetMap<\/a>,  <a href=\"https://opendatacommons.org/licenses/odbl/\">ODbL<\/a>"}]},{"method":"addCircleMarkers","args":[[32.5901,63.35,34.2192,34.7336,36.5341,38.6777,41.5928,38.6777,27.8744,32.3329,19.83,43.5648,40.0495,40.0495,41.9358,38.4204,37.3915,30.6181,45.6226,39.2778,42.3645,43.1361,46.3943,32.6758,38.3347,46.823,41.3356,39.1063,43.3934,39.9637,34.4764,43.1361,35.4195,47.2517,40.221,35.5053,43.9078,40.9069,41.5928,33.619,44.3365,35.6767,31.3897,39.1063,44.2508,37.563,47.4231,38.4204,44.5937,43.0504],[-86.7509,-152.84,-111.625,-92.2992,-119.773,-105.513,-72.3573,-74.9841,-81.685,-83.3736,-155.5,-113.93,-89.3776,-86.0808,-93.37139999999999,-98.1156,-84.76739999999999,-92.2724,-68.98009999999999,-76.6459,-71.58,-84.687,-94.60429999999999,-89.8065,-92.5137,-109.32,-99.5898,-116.851,-71.39239999999999,-74.2336,-105.942,-75.14490000000001,-78.4686,-100.099,-82.5963,-97.12390000000001,-120.068,-77.45,-71.12439999999999,-80.5056,-99.7238,-86.456,-98.78570000000001,-111.33,-72.545,-78.20050000000001,-119.746,-80.6665,-89.9941,-107.256],6,null,null,{"interactive":true,"className":"","stroke":false,"color":"#03F","weight":5,"opacity":0.5,"fill":true,"fillColor":["#F94828","#FFC05B","#FED774","#FEB24C","#FFE997","#FFE38C","#FFF5B4","#FFCE6A","#FFE085","#FEA747","#FFF7B8","#FFFFCC","#FEAF4B","#FFC763","#FFF2AD","#FFDF83","#FFCC68","#E31B1C","#FFF9BC","#FEAA48","#FFFCC4","#FFDE81","#FFF2AD","#800026","#FEA446","#FFE997","#FFF4B2","#FFCC68","pink","#FFF6B6","#FA4A29","#FFF1AB","#FFBF59","#FFF9BE","#FED370","#FFC965","#FFEDA1","#FFDF83","#FFFDC8","#FE9B42","#FED370","#FE9A41","#FEDC7D","#FFFBC2","#FFF4B0","#FFDF83","#FFEA99","#FEDC7D","#FFE692","#FFE692"],"fillOpacity":0.9},null,null,null,null,["AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"],{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addLegend","args":[{"colors":["#FFFFCC , #FFFDC8 1.11731843575419%, #FFEDA1 12.2905027932961%, #FEDB7B 23.463687150838%, #FEBB56 34.6368715083799%, #FE9A41 45.8100558659218%, #FD6D32 56.9832402234637%, #F13A24 68.1564245810056%, #D61220 79.3296089385475%, #AE0026 90.5027932960894%, #800026 "],"labels":["2","4","6","8","10","12","14","16","18"],"na_color":"pink","na_label":"Rate excluded","opacity":0.5,"position":"topright","type":"numeric","title":"Deaths per 100,000","extra":{"p_1":0.0111731843575419,"p_n":0.9050279329608939},"layerId":null,"className":"info legend","group":null}]}],"fitBounds":[18,-160,65,-66,[]],"limits":{"lat":[19.83,63.35],"lng":[-155.5,-68.98009999999999]}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>Each dot shows a state’s age-adjusted homicide mortality rate in 2024. Darker colors indicate more deaths per 100000 people. New Hampshire is shown in pink because it reported 18 deaths, below the 20 death cutoff used in this analysis.</p>
-</section><section class="level3"><h3 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
-</h3>
+</section><section class="level2"><h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
+</h2>
 <p>I excluded 30 of the 550 state-year records because their rates were missing or did not meet the screening criteria. Of the 30 excluded state-year records, 21 were from the Northeast. The resulting differences in state coverage across regions and years may affect comparisons. Factors outside the model, such as how urban or rural a state is, may also help explain some of the differences. Residuals from the same state may also be correlated over time.</p>
-</section><section class="level3"><h3 id="conclusions">Conclusions<a class="anchor" aria-label="anchor" href="#conclusions"></a>
-</h3>
+</section><section class="level2"><h2 id="conclusions">Conclusions<a class="anchor" aria-label="anchor" href="#conclusions"></a>
+</h2>
 <p>From 2014 to 2024, the South had the highest average state homicide mortality rate among the four Census regions in every year. The estimated South-to-Northeast rate ratio rose from 2.34 in 2014 to 3.02 in 2024. The log-rate and Gamma models also gave similar overall estimates of the South-to-Northeast difference after accounting for year. The South’s consistently higher homicide death rates suggest that the region warrants particular attention. Local data can help identify where additional prevention resources are most needed and guide efforts tailored to each community.</p>
-</section></section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-CDCWonderMCD" class="csl-entry" role="listitem">
@@ -821,8 +826,8 @@ National Center for Health Statistics. 2026. <span>“Cause of Death.”</span> 
 Smart, Rosanna, Terry L. Schell, Andrew R. Morral, and Nancy Nicosia. 2022. <span>“Geographic Disparities in Rising Rates of Firearm-Related Homicide.”</span> <em>New England Journal of Medicine</em> 387 (2): 189–91. <a href="https://doi.org/10.1056/NEJMc2203322" class="external-link">https://doi.org/10.1056/NEJMc2203322</a>.
 </div>
 </div>
-<section class="level3"><h3 id="ai-use-disclosure">AI use disclosure<a class="anchor" aria-label="anchor" href="#ai-use-disclosure"></a>
-</h3>
+</section><section class="level2"><h2 id="ai-use-disclosure">AI Use Disclosure<a class="anchor" aria-label="anchor" href="#ai-use-disclosure"></a>
+</h2>
 <ol type="1">
 <li><p>I used ChatGPT 6.2sol to help find the CDC’s homicide definition and draft this description.</p></li>
 <li><p>How do I exclude D.C. and match the remaining states to their Census regions in R?</p></li>
@@ -834,7 +839,7 @@ Smart, Rosanna, Terry L. Schell, Andrew R. Morral, and Nancy Nicosia. 2022. <spa
 <li><p>What longitude and latitude should I use for Alaska and Hawaii on my Leaflet map?</p></li>
 <li><p>How can I make my Leaflet map easier to read and more visually?</p></li>
 <li><p>How can I use ggplot2 to visualize homicide mortality trends for individual states, with separate panels for each Census region?</p></li>
-</ol></section></section><script id="quarto-html-after-body" type="application/javascript">
+</ol></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);

@@ -13,13 +13,13 @@ South-to-Northeast rate ratio rose from 2.34 in 2014 to 3.02 in 2024.
 The log-rate and Gamma models gave similar overall estimates of regional
 differences.
 
-## Research question
+## Research Question
 
 How did age-adjusted homicide mortality rates differ across the four
 U.S. Census regions, and how did those differences change from 2014
 through 2024?
 
-## Data provenance
+## Data Provenance
 
 Code
 
@@ -53,7 +53,7 @@ from the CDC WONDER guidance, which flagged rates based on fewer than 20
 deaths as unreliable([Centers for Disease Control and Prevention,
 n.d.](#ref-CDCWonderMCD)).
 
-## Data cleaning
+## Data Cleaning
 
 I kept the consecutive years 2014–2024 and matched state abbreviations
 to Census regions using R’s state.region. The outcome was the
@@ -139,8 +139,8 @@ knitr::kable(zero_rates)
 | NH    | 2020 |    0 |     14 |
 | NH    | 2021 |    0 |     15 |
 
-I found that 4 records had a rate of 0 but still reporting homicide
-deaths.
+Four records had a rate of zero despite reporting homicide deaths. All
+four were excluded from the analysis.
 
 Code
 
@@ -158,13 +158,11 @@ nrow(cdc_analysis)
 
 After screening, 520 of the 550 state-year records remained.
 
-### Descriptive Results
+## Descriptive Results
 
 Code
 
 ``` r
-
-library(ggplot2)
 
 regional_trends <- cdc_analysis |> group_by(region, year) |> summarise(states_included = n(), mean_rate = mean(rate), .groups = "drop")
 
@@ -192,6 +190,8 @@ each state equal weight. The South had the highest average state rate in
 every year. Its average rose from 6.95 deaths per 100000 in 2014 to
 11.94 in 2021, then fell to 9.16 in 2024.
 
+### Homicide Rates in Washington, D.C. (Table)
+
 Code
 
 ``` r
@@ -208,17 +208,20 @@ dc |> filter(year %in% c(2014, 2021, 2024)) |> arrange(year) |> select(Year = ye
 In Washington, D.C., the age-adjusted homicide mortality rate increased
 from 13.7 per 100000 in 2014 to 30 in 2021, and 23.3 in 2024.
 
+### Regional Homicide Trends (Figure)
+
 Code
 
 ``` r
 
+library(ggplot2)
 ggplot(regional_trends, aes(x = year, y = mean_rate, color = region)) + geom_line() + geom_point() +
   labs(x = "Year", y = "Mean state homicide rate per 100000", color = "Census region")
 ```
 
 ![](cdcmurd_files/figure-html/unnamed-chunk-8-1.png)
 
-### Homicide rate distributions by region
+### Homicide Rate Distributions by Region (Figure)
 
 Code
 
@@ -233,7 +236,7 @@ The South had the highest median state homicide rate in all three
 selected years. The median increased from 2014 to 2021 and then declined
 in 2024.
 
-### State-level homicide trends
+### State-Level Homicide Trends (Figure)
 
 Code
 
@@ -247,7 +250,7 @@ states |> mutate(plot_rate = if_else(usable, rate, NA_real_)) |> ggplot(aes(x = 
 Homicide rates varied across states, especially in the South. Rates
 increased in many states around 2020–2021 and declined afterward.
 
-### Regional Differences in Homicide Mortality After Accounting for Year
+## Regional Differences in Homicide Mortality After Accounting for Year
 
 I wanted to see how homicide mortality rates differed across regions
 after accounting for year-to-year changes. Since each state contributed
@@ -287,7 +290,7 @@ After accounting for calendar year, the estimated homicide mortality
 rate in the South was 2.82 times the rate in the Northeast (95% CI, 1.99
 to 3.98).
 
-### Did Regional Differences Change Over Time?
+## Did Regional Differences Change Over Time?
 
 I added a region-by-year interaction to see whether the differences
 between regions changed over time.
@@ -312,7 +315,7 @@ anova(fit_cdc_ml, fit_cdc_interaction)
 The likelihood-ratio test provided evidence that regional differences in
 homicide mortality varied across years (χ² = 50.75316, p = 0.0103).
 
-### How the South–Northeast Gap Changed?
+## How Did the South–Northeast Gap Change?
 
 The interaction test suggested that regional differences changed over
 time. I focused on the South because it had the highest average state
@@ -349,6 +352,8 @@ The estimated homicide mortality rate in the South was 2.34 times the
 Northeast rate in 2014, compared with 3.01 times in 2021 and 3.02 times
 in 2024. The model estimated a wider relative gap in 2024 than in 2014.
 
+### South-to-Northeast Rate Ratios (Figure)
+
 Code
 
 ``` r
@@ -361,7 +366,7 @@ ggplot(south_by_year, aes(x = factor(Year), y = est.)) + geom_pointrange(aes(ymi
 The estimated South-to-Northeast rate ratio was higher in 2021 and 2024
 than in 2014. All three confidence intervals were above 1.
 
-### Comparing the Log-Rate and Gamma Models
+## Comparing the Log-Rate and Gamma Models
 
 I also fit a Gamma mixed-effects model to see whether the estimated
 regional differences were similar under a different model for the
@@ -398,7 +403,7 @@ Both models estimated the largest regional difference between the South
 and Northeast. The estimated rate ratio was 2.82 in the log-rate model
 and 2.79 in the Gamma model.
 
-### Model Diagnostics
+## Model Diagnostics
 
 The two models gave similar estimates of regional differences. I then
 checked the residuals to see how well each model fit the state-year
@@ -444,7 +449,7 @@ more spread out at lower fitted rates. The log-rate model’s Q–Q plot
 followed the reference line in the middle and departed from it at both
 ends, suggesting more extreme residuals than expected under normality.
 
-### State Homicide Mortality in 2024(Map)
+## State Homicide Mortality in 2024 (Map)
 
 I used an interactive map to show where homicide mortality rates were
 higher or lower in 2024, the most recent year in the dataset.
@@ -473,7 +478,7 @@ Darker colors indicate more deaths per 100000 people. New Hampshire is
 shown in pink because it reported 18 deaths, below the 20 death cutoff
 used in this analysis.
 
-### Limitations
+## Limitations
 
 I excluded 30 of the 550 state-year records because their rates were
 missing or did not meet the screening criteria. Of the 30 excluded
@@ -483,7 +488,7 @@ comparisons. Factors outside the model, such as how urban or rural a
 state is, may also help explain some of the differences. Residuals from
 the same state may also be correlated over time.
 
-### Conclusions
+## Conclusions
 
 From 2014 to 2024, the South had the highest average state homicide
 mortality rate among the four Census regions in every year. The
@@ -510,7 +515,7 @@ Smart, Rosanna, Terry L. Schell, Andrew R. Morral, and Nancy Nicosia.
 Homicide.” *New England Journal of Medicine* 387 (2): 189–91.
 <https://doi.org/10.1056/NEJMc2203322>.
 
-### AI use disclosure
+## AI Use Disclosure
 
 1.  I used ChatGPT 6.2sol to help find the CDC’s homicide definition and
     draft this description.
