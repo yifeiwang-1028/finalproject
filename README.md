@@ -4,7 +4,9 @@ Welcome to my BST 260 final project! I used R to study how body mass index (BMI)
 
 ## BMI and systolic blood pressure
 
-Do adults with higher BMI tend to have higher systolic blood pressure? I analyzed 2,737 unique adults aged 40 and older with complete data from the 2009–2012 National Health and Nutrition Examination Survey (NHANES).
+Do adults with higher BMI tend to have higher systolic blood pressure? 
+
+I analyzed 2737 unique adults aged 40 and older with complete data from the 2009–2012 National Health and Nutrition Examination Survey (NHANES).
 
 - A 5 kg/m² higher BMI was associated with 0.60 mm Hg higher systolic blood pressure after adjustment (95% CI, 0.09 to 1.11 mm Hg).
 - The estimated association was positive among women and close to zero among men, suggesting that the association may differ by sex.
@@ -17,7 +19,9 @@ Do adults with higher BMI tend to have higher systolic blood pressure? I analyze
 
 ## Homicide death rates across U.S. regions
 
-How did homicide death rates differ across U.S. regions, and did these differences change over time? I compared age-adjusted state homicide mortality rates from the CDC across the four U.S. Census regions from 2014 to 2024.
+How did homicide death rates differ across U.S. regions, and did these differences change over time? 
+
+I compared age-adjusted state homicide mortality rates from the CDC across the four U.S. Census regions from 2014 to 2024.
 
 - The South had the highest average state homicide rate in every year. The average fell after 2021 and remained the highest in 2024.
 - The estimated South-to-Northeast rate ratio rose from 2.34 in 2014 to 3.02 in 2024.

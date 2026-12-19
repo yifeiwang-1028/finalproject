@@ -6,8 +6,9 @@ mortality has changed across U.S. regions.
 
 ## BMI and systolic blood pressure
 
-Do adults with higher BMI tend to have higher systolic blood pressure? I
-analyzed 2,737 unique adults aged 40 and older with complete data from
+Do adults with higher BMI tend to have higher systolic blood pressure?
+
+I analyzed 2737 unique adults aged 40 and older with complete data from
 the 2009–2012 National Health and Nutrition Examination Survey (NHANES).
 
 - A 5 kg/m² higher BMI was associated with 0.60 mm Hg higher systolic
@@ -28,9 +29,10 @@ with 95% confidence intervals.*
 ## Homicide death rates across U.S. regions
 
 How did homicide death rates differ across U.S. regions, and did these
-differences change over time? I compared age-adjusted state homicide
-mortality rates from the CDC across the four U.S. Census regions from
-2014 to 2024.
+differences change over time?
+
+I compared age-adjusted state homicide mortality rates from the CDC
+across the four U.S. Census regions from 2014 to 2024.
 
 - The South had the highest average state homicide rate in every year.
   The average fell after 2021 and remained the highest in 2024.
